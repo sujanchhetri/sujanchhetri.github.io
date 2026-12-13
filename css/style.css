@@ -114,3 +114,12 @@ nav{position:sticky}
 .led{animation:led 1.4s steps(2) infinite}.l2{animation-duration:.9s}
 @keyframes led{50%{opacity:.25}}
 .spec{transition:border-color .2s,transform .2s}.spec:hover{border-color:var(--grn);transform:translateX(4px)}
+
+/* avatar with spinning gradient ring */
+.ava{position:relative;width:clamp(104px,11vw,132px);aspect-ratio:1;margin-bottom:22px}
+.ava::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(from 0deg,var(--blue),var(--vio),var(--grn),var(--blue));animation:spin 6s linear infinite;z-index:-1}
+.ava::after{content:"";position:absolute;inset:-1px;border-radius:50%;background:var(--bg);z-index:-1}
+.ava img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;transition:transform .4s}
+.ava:hover img{transform:scale(1.05) rotate(-2deg)}
+.ava .on{position:absolute;right:6%;bottom:6%;width:18px;height:18px;border-radius:50%;background:var(--grn);border:3px solid var(--bg);animation:pulse 2s infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
