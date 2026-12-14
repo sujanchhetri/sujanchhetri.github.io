@@ -23,7 +23,7 @@ run();
 const road=[
  ['Now','Home server "delta"','Ubuntu Server, Docker and CasaOS, Tailscale, external storage','run',100],
  ['Months 1–2','Mini company network','Windows Server, AD DS, DNS/DHCP, Group Policy','next',10],
- ['Months 1–2','PowerShell onboarding script','Bulk user creation, groups and licence assignment from a CSV','plan',0],
+ ['Months 1–2','PowerShell onboarding script','Bulk user creation, OUs and groups from a CSV. Script drafted, testing in the AD lab next','next',30],
  ['Months 3–4','Microsoft 365 tenant','Entra ID, Exchange Online, MFA and Conditional Access','plan',0],
  ['Months 3–4','Intune device management','Enrolment, compliance policies and app deployment','plan',0],
  ['Months 5–6','Backup and recovery drill','Scheduled backups, a test restore and a written runbook','plan',0],
@@ -110,4 +110,84 @@ const frame=()=>{
   if(!still)requestAnimationFrame(frame);
 };
 requestAnimationFrame(frame);
+
+/* ---------- scripts viewer ---------- */
+const REPO='https://github.com/sujanchhetri/sujanchhetri.github.io/blob/main/';
+const files=[
+ {name:'New-LabUsers.ps1',lang:'ps',path:'scripts/lab/New-LabUsers.ps1',desc:'PowerShell · bulk-creates AD users, OUs and groups from a CSV, with -WhatIf and logging'},
+ {name:'delta-backup.sh',lang:'sh',path:'scripts/lab/delta-backup.sh',desc:'Bash · nightly snapshot backup for delta, with container health checks and retention'},
+ {name:'stats.py',lang:'py',path:'scripts/stats.py',desc:'Python · runs in GitHub Actions every night to refresh the stats on this page'},
+ {name:'users.csv',lang:'csv',path:'scripts/lab/users.csv',desc:'Sample input for New-LabUsers.ps1 (made-up lab users)'}
+];
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KW={
+ ps:'if|else|elseif|foreach|for|while|function|param|return|try|catch|finally|continue|break|in',
+ sh:'if|then|else|fi|for|do|done|while|in|case|esac|function|local|exit|set|read',
+ py:'import|from|def|return|if|else|elif|for|while|in|and|or|not|with|as|raise|try|except|None|True|False|class'
+};
+function hl(code,lang){
+  if(lang==='csv')return code.split('\n').map((l,i)=>`<span class="l">${i?esc(l):'<span class="c-key">'+esc(l)+'</span>'}</span>`).join('');
+  const parts=[
+    lang==='ps'?'(<#[\\s\\S]*?#>|#.*)':lang==='py'?'("""[\\s\\S]*?"""|#.*)':'(#.*)',
+    '("(?:[^"\\\\]|\\\\.)*"|\'[^\']*\')',
+    lang==='py'?'(\\b__\\w+__\\b)':'(\\$\\{?[\\w:]+\\}?|\\$\\(|\\$_)',
+    '\\b('+KW[lang]+')\\b',
+    lang==='ps'?'(\\b[A-Z][a-z]+-[A-Za-z]+\\b)':lang==='sh'?'(\\b(?:rsync|docker|mountpoint|mkdir|ln|du|df|awk|ls|sort|head|rm|tee|date|echo|cut)\\b)':'(\\b(?:print|open|json|os|urllib|sum|round|Counter)\\b)',
+    '(\\b\\d+\\b)',
+    lang==='ps'?'(-[A-Za-z]+\\b)':'(\\bfalse\\b)'
+  ];
+  const re=new RegExp(parts.join('|'),'g'),cls=['c-com','c-str','c-var','c-key','c-cmd','c-num','c-par'];
+  let out='',last=0,m;
+  while((m=re.exec(code))){
+    if(!m[0]){re.lastIndex++;continue}
+    out+=esc(code.slice(last,m.index));
+    const k=m.slice(1).findIndex(x=>x!==undefined);
+    out+=k<0?esc(m[0]):m[0].split('\n').map(x=>`<span class="${cls[k]}">${esc(x)}</span>`).join('\n');
+    last=re.lastIndex;
+  }
+  out+=esc(code.slice(last));
+  return out.split('\n').map(l=>`<span class="l">${l}</span>`).join('');
+}
+const tabsEl=document.getElementById('tabs'),srcEl=document.getElementById('src'),descEl=document.getElementById('cdesc'),rawEl=document.getElementById('raw');
+let curCode='';
+tabsEl.innerHTML=files.map((f,i)=>`<button type="button" role="tab" id="tab-${i}" aria-selected="${!i}">${f.name}</button>`).join('');
+async function show(i){
+  const f=files[i];
+  tabsEl.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',i===j));
+  descEl.textContent=f.desc;rawEl.href=REPO+f.path;
+  try{const r=await fetch(f.path);if(!r.ok)throw 0;curCode=(await r.text()).replace(/\s+$/,'');srcEl.innerHTML=hl(curCode,f.lang)}
+  catch{curCode='';srcEl.innerHTML=`<span class="l">Open <a href="${REPO+f.path}">${f.name}</a> on GitHub to read it.</span>`}
+}
+tabsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.id.split('-')[1])});
+tabsEl.addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const bs=[...tabsEl.querySelectorAll('button')],i=bs.findIndex(b=>b.getAttribute('aria-selected')==='true'),n=(i+(e.key==='ArrowRight'?1:-1)+bs.length)%bs.length;show(n);bs[n].focus()});
+document.getElementById('copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(curCode);b.textContent='Copied'}catch{b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy',1600)});
+show(0);
+
+/* ---------- live GitHub stats ---------- */
+function spark(weeks){
+  const svg=document.getElementById('spark'),W=svg.clientWidth||600,H=Math.max(200,svg.clientHeight||200),P=8;
+  const v=weeks.map(w=>w.count),max=Math.max(4,...v),n=v.length;
+  const X=i=>P+i*(W-2*P)/(n-1),Y=c=>H-24-(c/max)*(H-40);
+  let d=`M${X(0)},${Y(v[0])}`;
+  for(let i=1;i<n;i++){const xm=(X(i-1)+X(i))/2;d+=` C${xm},${Y(v[i-1])} ${xm},${Y(v[i])} ${X(i)},${Y(v[i])}`}
+  const months=[];let prev='';weeks.forEach((w,i)=>{const m=new Date(w.week+'T00:00:00').toLocaleString('en',{month:'short'});if(m!==prev&&i<n-2){months.push(`<text x="${X(i)}" y="${H-4}" fill="#8b949e" font-size="12">${m}</text>`);prev=m}});
+  const best=v.indexOf(Math.max(...v));
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=`<defs><linearGradient id="sl" x1="0" x2="1"><stop offset="0" stop-color="#58a6ff"/><stop offset=".5" stop-color="#d2a8ff"/><stop offset="1" stop-color="#3fb950"/></linearGradient><linearGradient id="sa" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1f6feb" stop-opacity=".4"/><stop offset="1" stop-color="#1f6feb" stop-opacity="0"/></linearGradient></defs>
+   <path class="ar" d="${d} L${X(n-1)},${H-24} L${X(0)},${H-24}Z" fill="url(#sa)"/>
+   <path class="ln" pathLength="1" d="${d}" fill="none" stroke="url(#sl)" stroke-width="3" stroke-linecap="round"/>
+   ${v[best]?`<circle cx="${X(best)}" cy="${Y(v[best])}" r="5" fill="#0d1117" stroke="#3fb950" stroke-width="2.5"/>`:''}${months.join('')}`;
+}
+let stats=null;
+const sparkRO=new ResizeObserver(()=>stats&&spark(stats.weeks));
+fetch('data/stats.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+  stats=d;sparkRO.observe(document.getElementById('spark'));
+  document.getElementById('ctot').textContent=Number(d.contributions).toLocaleString();
+  const up=new Date(d.updated);document.getElementById('upd').textContent='Last updated '+up.toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'})+'.';
+  const map={'GitHub repositories':d.repos,'stars on my projects':d.stars};
+  document.querySelectorAll('.st div').forEach(x=>{const k=x.querySelector('span').textContent;if(k in map){const b=x.querySelector('b');b.dataset.n=map[k];setTimeout(()=>b.textContent=map[k],1600)}});
+  const L=document.getElementById('langs');
+  L.innerHTML=d.languages.map(l=>`<div class="lg"><span>${esc(l.name)}</span><em>${Number(l.pct)}%</em><div><i data-w="${Number(l.pct)}" style="background:${/^#[0-9a-f]{3,8}$/i.test(l.color)?l.color:'#8b949e'}"></i></div></div>`).join('');
+  const langIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){L.querySelectorAll('i').forEach(i=>i.style.width=Math.max(2,i.dataset.w)+'%');langIO.disconnect()}}),{threshold:.3});langIO.observe(L);
+}).catch(()=>{document.getElementById('activity').hidden=true});
 }

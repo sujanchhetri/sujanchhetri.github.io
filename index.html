@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sujan Chhetri portfolio</title>
-<meta name="claude:search" content="Round portrait photo with a spinning gradient ring. Animated network background, rotating job titles, counting stats, a scrolling skills ribbon and sections that slide in. A personal portfolio site for an IT support professional moving into system administration. It opens with a live typing terminal, then shows a drawn homelab network map, a sysadmin learning roadmap with progress, skills, certifications, experience and projects. Dark GitHub-style developer theme with blue, purple and green accents, like a developer profile or personal homepage.">
+<meta name="claude:search" content="Includes a tabbed code viewer of PowerShell and Bash lab scripts and a live GitHub activity chart. Round portrait photo with a spinning gradient ring. Animated network background, rotating job titles, counting stats, a scrolling skills ribbon and sections that slide in. A personal portfolio site for an IT support professional moving into system administration. It opens with a live typing terminal, then shows a drawn homelab network map, a sysadmin learning roadmap with progress, skills, certifications, experience and projects. Dark GitHub-style developer theme with blue, purple and green accents, like a developer profile or personal homepage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
@@ -13,7 +13,7 @@
 
 <nav><div id="prog"></div><div class="in">
   <b><i>sujan</i>@delta:<u>~</u>$</b>
-  <div class="links"><a href="#homelab">Homelab</a><a href="#roadmap">Roadmap</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#homelab">Homelab</a><a href="#roadmap">Roadmap</a><a href="#scripts">Scripts</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
 </div></nav>
 
 <header class="band herob"><canvas id="net" aria-hidden="true"></canvas><div class="in hero">
@@ -110,6 +110,16 @@
   <div class="cert rv" id="certs"><b>Certifications</b></div>
 </div></section>
 
+<section class="band" id="scripts" style="background:#010409;border-block:1px solid var(--line)"><div class="in">
+  <h2>Scripts from the lab</h2>
+  <p class="lead">Automation I'm building as I work through the roadmap. Each one is in this site's repo, so you can read, copy or run it.</p>
+  <div class="code rv">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="codehead"><span id="cdesc"></span><span class="cbtns"><button type="button" id="copy">Copy</button><a id="raw" href="#">View on GitHub</a></span></div>
+    <pre class="src"><code id="src">Loading…</code></pre>
+  </div>
+</div></section>
+
 <section class="band" id="skills" style="background:#010409;border-block:1px solid var(--line)"><div class="in">
   <h2>Skills</h2>
   <p class="lead">What I use every week, and what I'm building up in the lab.</p>
@@ -136,6 +146,15 @@
   <h2>Projects</h2>
   <p class="lead">Things I've built, from early Node.js apps to recent sites.</p>
   <div class="pj rv" id="pj"></div>
+</div></section>
+
+<section class="band" id="activity"><div class="in">
+  <h2>Live on GitHub</h2>
+  <p class="lead">Pulled from GitHub every night by a Python script running in GitHub Actions. <span id="upd"></span></p>
+  <div class="act rv">
+    <div class="box chart"><div class="ch"><b id="ctot">–</b><span>contributions in the last year</span></div><svg id="spark" role="img" aria-label="Weekly contributions over the last year"></svg></div>
+    <div class="box"><h3>Languages across my repos</h3><div id="langs" class="langs"></div></div>
+  </div>
 </div></section>
 
 <footer class="band" id="contact"><div class="in">
