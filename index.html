@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sujan Chhetri portfolio</title>
-<meta name="claude:search" content="Includes a tabbed code viewer of PowerShell and Bash lab scripts and a live GitHub activity chart. Round portrait photo with a spinning gradient ring. Animated network background, rotating job titles, counting stats, a scrolling skills ribbon and sections that slide in. A personal portfolio site for an IT support professional moving into system administration. It opens with a live typing terminal, then shows a drawn homelab network map, a sysadmin learning roadmap with progress, skills, certifications, experience and projects. Dark GitHub-style developer theme with blue, purple and green accents, like a developer profile or personal homepage.">
+<meta name="claude:search" content="Latest projects grid auto-updated from GitHub with pinned and new badges and live site links. Includes a tabbed code viewer of PowerShell and Bash lab scripts and a live GitHub activity chart. Round portrait photo with a spinning gradient ring. Animated network background, rotating job titles, counting stats, a scrolling skills ribbon and sections that slide in. A personal portfolio site for an IT support professional moving into system administration. It opens with a live typing terminal, then shows a drawn homelab network map, a sysadmin learning roadmap with progress, skills, certifications, experience and projects. Dark GitHub-style developer theme with blue, purple and green accents, like a developer profile or personal homepage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
@@ -13,7 +13,7 @@
 
 <nav><div id="prog"></div><div class="in">
   <b><i>sujan</i>@delta:<u>~</u>$</b>
-  <div class="links"><a href="#homelab">Homelab</a><a href="#roadmap">Roadmap</a><a href="#scripts">Scripts</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#homelab">Homelab</a><a href="#roadmap">Roadmap</a><a href="#scripts">Scripts</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#projects">Latest projects</a><a href="#contact">Contact</a></div>
 </div></nav>
 
 <header class="band herob"><canvas id="net" aria-hidden="true"></canvas><div class="in hero">
@@ -143,8 +143,8 @@
 </div></section>
 
 <section class="band" id="projects" style="background:#010409;border-block:1px solid var(--line)"><div class="in">
-  <h2>Projects</h2>
-  <p class="lead">My pinned and most recently updated repos, refreshed from GitHub every night.</p>
+  <h2>Latest projects</h2>
+  <p class="lead">My pinned and most recently updated repos, pulled from GitHub every night. <span id="pjupd"></span></p>
   <div class="pj rv" id="pj"></div>
 </div></section>
 
