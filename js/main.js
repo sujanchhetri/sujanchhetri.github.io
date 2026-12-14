@@ -189,5 +189,12 @@ fetch('data/stats.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
   const L=document.getElementById('langs');
   L.innerHTML=d.languages.map(l=>`<div class="lg"><span>${esc(l.name)}</span><em>${Number(l.pct)}%</em><div><i data-w="${Number(l.pct)}" style="background:${/^#[0-9a-f]{3,8}$/i.test(l.color)?l.color:'#8b949e'}"></i></div></div>`).join('');
   const langIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){L.querySelectorAll('i').forEach(i=>i.style.width=Math.max(2,i.dataset.w)+'%');langIO.disconnect()}}),{threshold:.3});langIO.observe(L);
+  if(Array.isArray(d.projects)&&d.projects.length){
+    const pjEl=document.getElementById('pj'),keep=pjEl.querySelector('.card');   // Najus Digital stays first
+    const safe=u=>/^https:\/\//.test(u)?u:'#';
+    const ago=t=>{const days=Math.round((Date.now()-new Date(t+'T00:00:00'))/864e5);return days<1?'today':days<31?days+'d ago':days<365?Math.round(days/30)+'mo ago':Math.round(days/365)+'y ago'};
+    pjEl.innerHTML=(keep?keep.outerHTML:'')+d.projects.slice(0,8).map(r=>`<a class="card" href="${esc(safe(r.homepage||r.url))}"><h3>${esc(r.name)}</h3><p>${esc(r.description||'No description yet.')}</p><div class="meta">${r.language?`<span><i style="background:${/^#[0-9a-f]{3,8}$/i.test(r.color)?r.color:'#8b949e'}"></i>${esc(r.language)}</span>`:''}${r.stars?`<span>★ ${Number(r.stars)}</span>`:''}<span>updated ${ago(r.pushed)}</span></div></a>`).join('');
+    pjEl.querySelectorAll('.card').forEach((c,i)=>{c.style.transitionDelay=(i*0.07)+'s';c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')})});
+  }
 }).catch(()=>{document.getElementById('activity').hidden=true});
 }

@@ -20,10 +20,43 @@ query($login: String!, $cursor: String) {
   }
 }"""
 
-def gql(variables):
+PROJECTS_QUERY = """
+query($login: String!) {
+  user(login: $login) {
+    pinnedItems(first: 6, types: REPOSITORY) { nodes { ... on Repository { ...R } } }
+    repositories(first: 12, ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false,
+                 orderBy: {field: PUSHED_AT, direction: DESC}) { nodes { ...R } }
+  }
+}
+fragment R on Repository {
+  name description url homepageUrl stargazerCount pushedAt
+  primaryLanguage { name color }
+}"""
+
+SKIP = {"sujanchhetri", "sujanchhetri.github.io"}   # the profile and this site
+
+def projects(login):
+    user = gql({"login": login}, PROJECTS_QUERY)
+    seen, out = set(), []
+    # pinned repos first (pick them on your GitHub profile), then the most recently pushed
+    for r in user["pinnedItems"]["nodes"] + user["repositories"]["nodes"]:
+        if not r or r["name"] in seen or r["name"] in SKIP:
+            continue
+        seen.add(r["name"])
+        lang = r["primaryLanguage"] or {}
+        out.append({
+            "name": r["name"], "description": r["description"] or "", "url": r["url"],
+            "homepage": r["homepageUrl"] or "", "stars": r["stargazerCount"], "pushed": r["pushedAt"][:10],
+            "language": lang.get("name", ""), "color": lang.get("color") or "#8b949e",
+            "pinned": r in user["pinnedItems"]["nodes"],
+        })
+    return out[:9]
+
+def gql(variables, query=None):
+    query = query or QUERY
     req = urllib.request.Request(
         "https://api.github.com/graphql",
-        data=json.dumps({"query": QUERY, "variables": variables}).encode(),
+        data=json.dumps({"query": query, "variables": variables}).encode(),
         headers={"Authorization": f"bearer {os.environ['GITHUB_TOKEN']}", "Content-Type": "application/json"},
     )
     body = json.load(urllib.request.urlopen(req))
@@ -59,11 +92,12 @@ def main():
         "weeks": weeks,
         "languages": [{"name": n, "color": colours[n], "pct": round(b / total_bytes * 100, 1)}
                       for n, b in langs.most_common(8)],
+        "projects": projects(login),
     }
     os.makedirs("data", exist_ok=True)
     with open("data/stats.json", "w") as f:
         json.dump(data, f, indent=1)
-    print(f"{repos} repos, {stars} stars, {data['contributions']} contributions")
+    print(f"{repos} repos, {stars} stars, {data['contributions']} contributions, {len(data['projects'])} projects")
 
 if __name__ == "__main__":
     main()
