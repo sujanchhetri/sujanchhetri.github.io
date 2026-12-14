@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-14T12:17+00:00",
+ "updated": "2026-12-14T12:18+00:00",
  "repos": 58,
  "stars": 80,
- "contributions": 51,
+ "contributions": 53,
  "weeks": [
   {
    "week": "2025-12-14",
@@ -214,7 +214,7 @@
   },
   {
    "week": "2026-12-13",
-   "count": 48
+   "count": 50
   }
  ],
  "languages": [
@@ -257,6 +257,107 @@
    "name": "Python",
    "color": "#3572A5",
    "pct": 0.2
+  }
+ ],
+ "projects": [
+  {
+   "name": "doomsday-watch-tree",
+   "description": "Watch-order tree for Avengers: Doomsday: the 15 MCU titles to see first, in pure HTML + CSS",
+   "url": "https://github.com/sujanchhetri/doomsday-watch-tree",
+   "homepage": "https://sujanchhetri.github.io/doomsday-watch-tree/",
+   "stars": 0,
+   "pushed": "2026-12-13",
+   "language": "HTML",
+   "color": "#e34c26",
+   "pinned": true
+  },
+  {
+   "name": "game-of-the-year-timeline",
+   "description": "Animated timeline of every Game of the Year winner and nominee at The Game Awards (2014\u20132026), plus BAFTA, DICE, Golden Joystick and GDC. Built with Rust, HTML + CSS & TypeScript .",
+   "url": "https://github.com/sujanchhetri/game-of-the-year-timeline",
+   "homepage": "https://sujanchhetri.github.io/game-of-the-year-timeline/",
+   "stars": 0,
+   "pushed": "2026-12-13",
+   "language": "HTML",
+   "color": "#e34c26",
+   "pinned": true
+  },
+  {
+   "name": "nepal-dynasties",
+   "description": "Interactive timeline of Nepal's dynasties and rulers, from the legendary Gopal kings to the Republic, with BS/AD dates. Pure HTML,CSS,TypeScript & Rust. \ud83c\uddf3\ud83c\uddf5",
+   "url": "https://github.com/sujanchhetri/nepal-dynasties",
+   "homepage": "https://sujanchhetri.github.io/nepal-dynasties/",
+   "stars": 0,
+   "pushed": "2026-12-14",
+   "language": "HTML",
+   "color": "#e34c26",
+   "pinned": true
+  },
+  {
+   "name": "nepal-cricket-journey",
+   "description": "",
+   "url": "https://github.com/sujanchhetri/nepal-cricket-journey",
+   "homepage": "",
+   "stars": 0,
+   "pushed": "2026-12-14",
+   "language": "HTML",
+   "color": "#e34c26",
+   "pinned": false
+  },
+  {
+   "name": "anime-watch-order",
+   "description": "",
+   "url": "https://github.com/sujanchhetri/anime-watch-order",
+   "homepage": "https://sujanchhetri.github.io/anime-watch-order/",
+   "stars": 0,
+   "pushed": "2026-12-14",
+   "language": "HTML",
+   "color": "#e34c26",
+   "pinned": false
+  },
+  {
+   "name": "au-rental-affordability",
+   "description": "",
+   "url": "https://github.com/sujanchhetri/au-rental-affordability",
+   "homepage": "",
+   "stars": 0,
+   "pushed": "2026-11-02",
+   "language": "",
+   "color": "#8b949e",
+   "pinned": false
+  },
+  {
+   "name": "wikiscrape",
+   "description": "Repo for airport data scraped fom wikipedia",
+   "url": "https://github.com/sujanchhetri/wikiscrape",
+   "homepage": "",
+   "stars": 0,
+   "pushed": "2024-08-13",
+   "language": "JavaScript",
+   "color": "#f1e05a",
+   "pinned": false
+  },
+  {
+   "name": "blog-engine",
+   "description": "Api for blogging platform with Node.js,Express & MongoDB",
+   "url": "https://github.com/sujanchhetri/blog-engine",
+   "homepage": "https://blogue.tech",
+   "stars": 20,
+   "pushed": "2024-07-18",
+   "language": "JavaScript",
+   "color": "#f1e05a",
+   "pinned": false
+  },
+  {
+   "name": "NEPSE_scraper",
+   "description": "Script to scrape NEPSE data",
+   "url": "https://github.com/sujanchhetri/NEPSE_scraper",
+   "homepage": "https://sujanchhetri.github.io/NEPSE_scraper/",
+   "stars": 1,
+   "pushed": "2023-04-14",
+   "language": "HTML",
+   "color": "#e34c26",
+   "pinned": false
   }
  ]
 }
