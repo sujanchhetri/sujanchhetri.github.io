@@ -24,7 +24,7 @@ PROJECTS_QUERY = """
 query($login: String!) {
   user(login: $login) {
     pinnedItems(first: 6, types: REPOSITORY) { nodes { ... on Repository { ...R } } }
-    repositories(first: 12, ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false,
+    repositories(first: 30, ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false,
                  orderBy: {field: PUSHED_AT, direction: DESC}) { nodes { ...R } }
   }
 }
