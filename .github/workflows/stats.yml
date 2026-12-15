@@ -1,6 +1,6 @@
 name: Refresh portfolio stats
 on:
-  schedule: [{ cron: "30 17 * * *" }]   # 3am Darwin time
+  schedule: [{ cron: "37 6 * * *" }, { cron: "37 18 * * *" }]   # 4:07am and 4:07pm Darwin
   workflow_dispatch:
 permissions:
   contents: write
