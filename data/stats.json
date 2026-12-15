@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-14T12:18+00:00",
- "repos": 58,
+ "updated": "2026-12-15T10:47+00:00",
+ "repos": 64,
  "stars": 80,
- "contributions": 53,
+ "contributions": 65,
  "weeks": [
   {
    "week": "2025-12-14",
@@ -190,7 +190,7 @@
   },
   {
    "week": "2026-11-01",
-   "count": 3
+   "count": 0
   },
   {
    "week": "2026-11-08",
@@ -214,73 +214,73 @@
   },
   {
    "week": "2026-12-13",
-   "count": 50
+   "count": 65
   }
  ],
  "languages": [
   {
    "name": "HTML",
    "color": "#e34c26",
-   "pct": 61.7
+   "pct": 61.4
   },
   {
    "name": "JavaScript",
    "color": "#f1e05a",
-   "pct": 20.3
+   "pct": 19.1
   },
   {
    "name": "SCSS",
    "color": "#c6538c",
-   "pct": 6.1
+   "pct": 5.6
   },
   {
    "name": "TypeScript",
    "color": "#3178c6",
-   "pct": 4.6
-  },
-  {
-   "name": "CSS",
-   "color": "#663399",
-   "pct": 3.5
+   "pct": 4.9
   },
   {
    "name": "Rust",
    "color": "#dea584",
-   "pct": 2.5
+   "pct": 4.0
+  },
+  {
+   "name": "CSS",
+   "color": "#663399",
+   "pct": 3.3
   },
   {
    "name": "Java",
    "color": "#b07219",
-   "pct": 1.1
+   "pct": 1.0
   },
   {
    "name": "Python",
    "color": "#3572A5",
-   "pct": 0.2
+   "pct": 0.4
   }
  ],
  "projects": [
   {
-   "name": "doomsday-watch-tree",
-   "description": "Watch-order tree for Avengers: Doomsday: the 15 MCU titles to see first, in pure HTML + CSS",
-   "url": "https://github.com/sujanchhetri/doomsday-watch-tree",
-   "homepage": "https://sujanchhetri.github.io/doomsday-watch-tree/",
+   "name": "keystrum",
+   "description": "Typing tutor played like a rhythm game \u2014 letters fall down finger-coloured lanes, Guitar Hero style. Web, Windows, macOS & Linux (Rust + Tauri).",
+   "url": "https://github.com/sujanchhetri/keystrum",
+   "homepage": "https://sujanchhetri.github.io/keystrum/",
    "stars": 0,
-   "pushed": "2026-12-13",
+   "pushed": "2026-12-15",
    "language": "HTML",
    "color": "#e34c26",
-   "pinned": true
+   "pinned": false
   },
   {
-   "name": "game-of-the-year-timeline",
-   "description": "Animated timeline of every Game of the Year winner and nominee at The Game Awards (2014\u20132026), plus BAFTA, DICE, Golden Joystick and GDC. Built with Rust, HTML + CSS & TypeScript .",
-   "url": "https://github.com/sujanchhetri/game-of-the-year-timeline",
-   "homepage": "https://sujanchhetri.github.io/game-of-the-year-timeline/",
+   "name": "nepal-cricket-journey",
+   "description": "The Rhinos' Journey: Nepal cricket from 1946 to today on an animated timeline. 20 sourced milestones, player cards, filters, and a share card for every moment. Built with Rust + TypeScript.",
+   "url": "https://github.com/sujanchhetri/nepal-cricket-journey",
+   "homepage": "https://sujanchhetri.github.io/nepal-cricket-journey/",
    "stars": 0,
-   "pushed": "2026-12-13",
+   "pushed": "2026-12-14",
    "language": "HTML",
    "color": "#e34c26",
-   "pinned": true
+   "pinned": false
   },
   {
    "name": "nepal-dynasties",
@@ -291,22 +291,11 @@
    "pushed": "2026-12-14",
    "language": "HTML",
    "color": "#e34c26",
-   "pinned": true
-  },
-  {
-   "name": "nepal-cricket-journey",
-   "description": "",
-   "url": "https://github.com/sujanchhetri/nepal-cricket-journey",
-   "homepage": "",
-   "stars": 0,
-   "pushed": "2026-12-14",
-   "language": "HTML",
-   "color": "#e34c26",
    "pinned": false
   },
   {
    "name": "anime-watch-order",
-   "description": "",
+   "description": "\ud83d\udcfa Anime watch orders: One Piece, Jujutsu Kaisen and Demon Slayer, with canon and filler marked, films placed where they belong, skip lists, a progress tracker that remembers your episodes, and time left to watch. Built with Rust + TypeScript.",
    "url": "https://github.com/sujanchhetri/anime-watch-order",
    "homepage": "https://sujanchhetri.github.io/anime-watch-order/",
    "stars": 0,
@@ -314,50 +303,68 @@
    "language": "HTML",
    "color": "#e34c26",
    "pinned": false
+  }
+ ],
+ "series": [
+  {
+   "name": "site-status",
+   "description": "Uptime for Sujan Chhetri's sites, checked every 15 min by GitHub Actions",
+   "url": "https://github.com/sujanchhetri/site-status",
+   "homepage": "https://sujanchhetri.github.io/site-status/",
+   "live": true,
+   "pushed": "2026-12-15",
+   "language": "Rust",
+   "color": "#dea584"
   },
   {
-   "name": "au-rental-affordability",
+   "name": "sysadmin-toolkit",
    "description": "",
-   "url": "https://github.com/sujanchhetri/au-rental-affordability",
-   "homepage": "",
-   "stars": 0,
-   "pushed": "2026-11-02",
+   "url": "https://github.com/sujanchhetri/sysadmin-toolkit",
+   "homepage": "https://sujanchhetri.github.io/sysadmin-toolkit/",
+   "live": false,
+   "pushed": "2026-12-14",
    "language": "",
-   "color": "#8b949e",
-   "pinned": false
+   "color": "#8b949e"
   },
   {
-   "name": "wikiscrape",
-   "description": "Repo for airport data scraped fom wikipedia",
-   "url": "https://github.com/sujanchhetri/wikiscrape",
-   "homepage": "",
-   "stars": 0,
-   "pushed": "2024-08-13",
-   "language": "JavaScript",
-   "color": "#f1e05a",
-   "pinned": false
+   "name": "outage-timeline",
+   "description": "",
+   "url": "https://github.com/sujanchhetri/outage-timeline",
+   "homepage": "https://sujanchhetri.github.io/outage-timeline/",
+   "live": false,
+   "pushed": "2026-12-14",
+   "language": "",
+   "color": "#8b949e"
   },
   {
-   "name": "blog-engine",
-   "description": "Api for blogging platform with Node.js,Express & MongoDB",
-   "url": "https://github.com/sujanchhetri/blog-engine",
-   "homepage": "https://blogue.tech",
-   "stars": 20,
-   "pushed": "2024-07-18",
-   "language": "JavaScript",
-   "color": "#f1e05a",
-   "pinned": false
+   "name": "self-hosting-atlas",
+   "description": "",
+   "url": "https://github.com/sujanchhetri/self-hosting-atlas",
+   "homepage": "https://sujanchhetri.github.io/self-hosting-atlas/",
+   "live": false,
+   "pushed": "2026-12-14",
+   "language": "",
+   "color": "#8b949e"
   },
   {
-   "name": "NEPSE_scraper",
-   "description": "Script to scrape NEPSE data",
-   "url": "https://github.com/sujanchhetri/NEPSE_scraper",
-   "homepage": "https://sujanchhetri.github.io/NEPSE_scraper/",
-   "stars": 1,
-   "pushed": "2023-04-14",
-   "language": "HTML",
-   "color": "#e34c26",
-   "pinned": false
+   "name": "linux-command-trainer",
+   "description": "",
+   "url": "https://github.com/sujanchhetri/linux-command-trainer",
+   "homepage": "https://sujanchhetri.github.io/linux-command-trainer/",
+   "live": false,
+   "pushed": "2026-12-14",
+   "language": "",
+   "color": "#8b949e"
+  },
+  {
+   "name": "ports-protocols-explorer",
+   "description": "",
+   "url": "https://github.com/sujanchhetri/ports-protocols-explorer",
+   "homepage": "https://sujanchhetri.github.io/ports-protocols-explorer/",
+   "live": false,
+   "pushed": "2026-12-14",
+   "language": "",
+   "color": "#8b949e"
   }
  ]
 }
