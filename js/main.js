@@ -22,6 +22,7 @@ run();
 
 const road=[
  ['Now','Home server "delta"','Ubuntu Server, Docker and CasaOS, Tailscale, external storage','run',100],
+ ['Now','Uptime monitoring (site-status)','Checks 8 of my sites every 15 minutes with GitHub Actions: uptime, response times, SSL expiry and incidents','run',100],
  ['Months 1–2','Mini company network','Windows Server, AD DS, DNS/DHCP, Group Policy','next',10],
  ['Months 1–2','PowerShell onboarding script','Bulk user creation, OUs and groups from a CSV. Script drafted, testing in the AD lab next','next',30],
  ['Months 3–4','Microsoft 365 tenant','Entra ID, Exchange Online, MFA and Conditional Access','plan',0],
@@ -34,7 +35,7 @@ document.getElementById('road').innerHTML=road.map(([w,t,d,s,p])=>`<div class="p
 const certs=[['Google IT Support','ok'],['Microsoft IT Support Specialist','ok'],['ITIL 4 Foundation','ok'],['MD-102 · next','nx'],['AZ-104 · planned','pl']];
 document.getElementById('certs').innerHTML+=certs.map(([n,c])=>`<span class="chip ${c}">${n}</span>`).join('');
 const tags=(id,a)=>document.getElementById(id).innerHTML=a.map(t=>`<span>${t}</span>`).join('');
-tags('using',['Linux','Ubuntu Server','Docker','CasaOS','Tailscale','Odoo ERP','Microsoft 365 apps','Asset management','WordPress','PHP','JavaScript','Node.js','Git']);
+tags('using',['Linux','Ubuntu Server','Docker','CasaOS','Tailscale','GitHub Actions','Rust','TypeScript','Odoo ERP','Microsoft 365 apps','Asset management','WordPress','PHP','JavaScript','Node.js','Git']);
 tags('learning',['Windows Server','Active Directory','Group Policy','PowerShell','Entra ID','Intune','Exchange Online','Azure','Networking']);
 const pj=[
  ['Najus Digital','WordPress sites, plugins and themes for small-business clients.','https://najusdigital.com','WordPress','#21759b',''],
@@ -178,10 +179,16 @@ function spark(weeks){
    <path class="ln" pathLength="1" d="${d}" fill="none" stroke="url(#sl)" stroke-width="3" stroke-linecap="round"/>
    ${v[best]?`<circle cx="${X(best)}" cy="${Y(v[best])}" r="5" fill="#0d1117" stroke="#3fb950" stroke-width="2.5"/>`:''}${months.join('')}`;
 }
+const seriesEl=document.getElementById('seriesList');
+const renderSeries=list=>{seriesEl.innerHTML=list.map((r,i)=>r.live
+  ?`<a class="sv live" href="${esc(/^https:\/\//.test(r.homepage)?r.homepage:r.url)}"><span class="n">${String(i+1).padStart(2,'0')}</span><b>${esc(r.name)}</b><small>● Live</small></a>`
+  :`<a class="sv soon" href="${esc(r.url)}"><span class="n">${String(i+1).padStart(2,'0')}</span><b>${esc(r.name)}</b><small>Coming soon</small></a>`).join('')};
+renderSeries([['site-status',1],['sysadmin-toolkit'],['outage-timeline'],['self-hosting-atlas'],['linux-command-trainer'],['ports-protocols-explorer']].map(([n,l])=>({name:n,live:!!l,url:'https://github.com/sujanchhetri/'+n,homepage:'https://sujanchhetri.github.io/'+n+'/'})));
 let stats=null;
 const sparkRO=new ResizeObserver(()=>stats&&spark(stats.weeks));
 fetch('data/stats.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
   stats=d;sparkRO.observe(document.getElementById('spark'));
+  if(Array.isArray(d.series)&&d.series.length)renderSeries(d.series);
   document.getElementById('ctot').textContent=Number(d.contributions).toLocaleString();
   const up=new Date(d.updated);document.getElementById('upd').textContent='Last updated '+up.toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'})+'.';
   const map={'GitHub repositories':d.repos,'stars on my projects':d.stars};

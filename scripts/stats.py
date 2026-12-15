@@ -35,12 +35,37 @@ fragment R on Repository {
 
 SKIP = {"sujanchhetri", "sujanchhetri.github.io"}   # the profile and this site
 
+# The sysadmin site series, in release order. Empty repos show as "coming soon".
+SERIES = ["site-status", "sysadmin-toolkit", "outage-timeline",
+          "self-hosting-atlas", "linux-command-trainer", "ports-protocols-explorer"]
+
+def series(login):
+    fields = "name description url homepageUrl isEmpty pushedAt primaryLanguage { name color }"
+    body = "".join(f'r{i}: repository(owner: $login, name: "{n}") {{ {fields} }}\n' for i, n in enumerate(SERIES))
+    q = "query($login: String!) {\n" + body + "}"
+    req = urllib.request.Request("https://api.github.com/graphql",
+        data=json.dumps({"query": q, "variables": {"login": login}}).encode(),
+        headers={"Authorization": f"bearer {os.environ['GITHUB_TOKEN']}", "Content-Type": "application/json"})
+    data = json.load(urllib.request.urlopen(req)).get("data") or {}
+    out = []
+    for i, name in enumerate(SERIES):
+        r = data.get(f"r{i}")
+        if not r:
+            out.append({"name": name, "live": False, "url": f"https://github.com/{login}/{name}"})
+            continue
+        lang = r["primaryLanguage"] or {}
+        out.append({"name": r["name"], "description": r["description"] or "", "url": r["url"],
+                    "homepage": r["homepageUrl"] or f"https://{login}.github.io/{name}/",
+                    "live": not r["isEmpty"], "pushed": r["pushedAt"][:10] if r["pushedAt"] else "",
+                    "language": lang.get("name", ""), "color": lang.get("color") or "#8b949e"})
+    return out
+
 def projects(login):
     user = gql({"login": login}, PROJECTS_QUERY)
     seen, out = set(), []
     # pinned repos first (pick them on your GitHub profile), then the most recently pushed
     for r in user["pinnedItems"]["nodes"] + user["repositories"]["nodes"]:
-        if not r or r["name"] in seen or r["name"] in SKIP:
+        if not r or r["name"] in seen or r["name"] in SKIP or r["name"] in SERIES:
             continue
         seen.add(r["name"])
         lang = r["primaryLanguage"] or {}
@@ -93,6 +118,7 @@ def main():
         "languages": [{"name": n, "color": colours[n], "pct": round(b / total_bytes * 100, 1)}
                       for n, b in langs.most_common(8)],
         "projects": projects(login),
+        "series": series(login),
     }
     os.makedirs("data", exist_ok=True)
     with open("data/stats.json", "w") as f:

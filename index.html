@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sujan Chhetri portfolio</title>
-<meta name="claude:search" content="Latest projects grid auto-updated from GitHub with pinned and new badges and live site links. Includes a tabbed code viewer of PowerShell and Bash lab scripts and a live GitHub activity chart. Round portrait photo with a spinning gradient ring. Animated network background, rotating job titles, counting stats, a scrolling skills ribbon and sections that slide in. A personal portfolio site for an IT support professional moving into system administration. It opens with a live typing terminal, then shows a drawn homelab network map, a sysadmin learning roadmap with progress, skills, certifications, experience and projects. Dark GitHub-style developer theme with blue, purple and green accents, like a developer profile or personal homepage.">
+<meta name="claude:search" content="Features a six-part sysadmin site series led by an uptime status page. Latest projects grid auto-updated from GitHub with pinned and new badges and live site links. Includes a tabbed code viewer of PowerShell and Bash lab scripts and a live GitHub activity chart. Round portrait photo with a spinning gradient ring. Animated network background, rotating job titles, counting stats, a scrolling skills ribbon and sections that slide in. A personal portfolio site for an IT support professional moving into system administration. It opens with a live typing terminal, then shows a drawn homelab network map, a sysadmin learning roadmap with progress, skills, certifications, experience and projects. Dark GitHub-style developer theme with blue, purple and green accents, like a developer profile or personal homepage.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -18,7 +18,7 @@
 
 <nav><div id="prog"></div><div class="in">
   <b><i>sujan</i>@delta:<u>~</u>$</b>
-  <div class="links"><a href="#homelab">Homelab</a><a href="#roadmap">Roadmap</a><a href="#scripts">Scripts</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#projects">Latest projects</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#homelab">Homelab</a><a href="#series">Site series</a><a href="#roadmap">Roadmap</a><a href="#scripts">Scripts</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#projects">Latest projects</a><a href="#contact">Contact</a></div>
 </div></nav>
 
 <header class="band herob"><canvas id="net" aria-hidden="true"></canvas><div class="in hero">
@@ -106,6 +106,27 @@
       <div class="spec"><b>External SSD storage</b><span>Data is kept off the system drive, so it survives a rebuild.</span></div>
     </div>
   </div>
+</div></section>
+
+<section class="band" id="series" style="background:#010409;border-block:1px solid var(--line)"><div class="in">
+  <h2>Sysadmin site series</h2>
+  <p class="lead">Six small sites, each showing one part of running systems. They're all hosted on GitHub Pages and built with Rust, TypeScript and GitHub Actions. They launch one at a time, and this list updates itself every night.</p>
+  <div class="feat rv">
+    <a class="shot" href="https://sujanchhetri.github.io/site-status/"><img src="img/site-status.jpg" alt="site-status uptime page showing all systems operational, uptime bars and response times" loading="lazy"><span class="livepill"><span class="dot"></span>Live</span></a>
+    <div class="ftxt">
+      <h3>site-status</h3>
+      <p>A status page for my own websites. A GitHub Actions workflow checks every site every 15 minutes, records the response time and SSL expiry, and rebuilds the page from that history.</p>
+      <ul class="ticks">
+        <li>90-day uptime bars and 48-hour response-time charts for each site</li>
+        <li>SSL certificate countdowns that turn amber, then red, as expiry gets close</li>
+        <li>An incident log built automatically from failed checks</li>
+        <li>A Rust probe and page builder, with TypeScript in the browser</li>
+      </ul>
+      <div class="btns"><a class="btn p" href="https://sujanchhetri.github.io/site-status/">Open status page</a><a class="btn" href="https://github.com/sujanchhetri/site-status">Code</a></div>
+      <p class="badges"><img src="https://github.com/sujanchhetri/site-status/actions/workflows/probe.yml/badge.svg" alt="Probe workflow status" height="20"> <img src="https://github.com/sujanchhetri/site-status/actions/workflows/check.yml/badge.svg" alt="Check workflow status" height="20"></p>
+    </div>
+  </div>
+  <div class="series rv" id="seriesList"></div>
 </div></section>
 
 <section class="band" id="roadmap"><div class="in">
