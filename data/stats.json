@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-15T10:48+00:00",
+ "updated": "2026-12-16T08:46+00:00",
  "repos": 64,
  "stars": 80,
- "contributions": 69,
+ "contributions": 70,
  "weeks": [
   {
    "week": "2025-12-14",
@@ -214,39 +214,39 @@
   },
   {
    "week": "2026-12-13",
-   "count": 69
+   "count": 70
   }
  ],
  "languages": [
   {
    "name": "HTML",
    "color": "#e34c26",
-   "pct": 61.4
+   "pct": 60.2
   },
   {
    "name": "JavaScript",
    "color": "#f1e05a",
-   "pct": 19.1
-  },
-  {
-   "name": "SCSS",
-   "color": "#c6538c",
-   "pct": 5.6
+   "pct": 18.5
   },
   {
    "name": "TypeScript",
    "color": "#3178c6",
-   "pct": 4.9
+   "pct": 6.9
+  },
+  {
+   "name": "SCSS",
+   "color": "#c6538c",
+   "pct": 5.3
   },
   {
    "name": "Rust",
    "color": "#dea584",
-   "pct": 4.0
+   "pct": 4.3
   },
   {
    "name": "CSS",
    "color": "#663399",
-   "pct": 3.3
+   "pct": 3.2
   },
   {
    "name": "Java",
@@ -256,7 +256,7 @@
   {
    "name": "Python",
    "color": "#3572A5",
-   "pct": 0.4
+   "pct": 0.5
   }
  ],
  "projects": [
@@ -264,7 +264,7 @@
    "name": "keystrum",
    "description": "Typing tutor played like a rhythm game \u2014 letters fall down finger-coloured lanes, Guitar Hero style. Web, Windows, macOS & Linux (Rust + Tauri).",
    "url": "https://github.com/sujanchhetri/keystrum",
-   "homepage": "https://sujanchhetri.github.io/keystrum/",
+   "homepage": "https://sujanchhetri.itch.io/keystrum",
    "stars": 0,
    "pushed": "2026-12-15",
    "language": "HTML",
@@ -367,19 +367,19 @@
    "url": "https://github.com/sujanchhetri/site-status",
    "homepage": "https://sujanchhetri.github.io/site-status/",
    "live": true,
-   "pushed": "2026-12-15",
+   "pushed": "2026-12-16",
    "language": "Rust",
    "color": "#dea584"
   },
   {
    "name": "sysadmin-toolkit",
-   "description": "",
+   "description": "Offline sysadmin calculators (subnet, chmod, cron, timestamps, bytes, passwords). Rust compiled to WebAssembly.",
    "url": "https://github.com/sujanchhetri/sysadmin-toolkit",
    "homepage": "https://sujanchhetri.github.io/sysadmin-toolkit/",
-   "live": false,
-   "pushed": "2026-12-14",
-   "language": "",
-   "color": "#8b949e"
+   "live": true,
+   "pushed": "2026-12-15",
+   "language": "TypeScript",
+   "color": "#3178c6"
   },
   {
    "name": "outage-timeline",
