@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-16T17:31+00:00",
+ "updated": "2026-12-17T00:32+00:00",
  "repos": 64,
  "stars": 80,
- "contributions": 70,
+ "contributions": 72,
  "weeks": [
   {
    "week": "2025-12-14",
@@ -214,34 +214,34 @@
   },
   {
    "week": "2026-12-13",
-   "count": 70
+   "count": 72
   }
  ],
  "languages": [
   {
    "name": "HTML",
    "color": "#e34c26",
-   "pct": 60.2
+   "pct": 59.7
   },
   {
    "name": "JavaScript",
    "color": "#f1e05a",
-   "pct": 18.5
+   "pct": 18.1
   },
   {
    "name": "TypeScript",
    "color": "#3178c6",
-   "pct": 6.9
+   "pct": 7.4
   },
   {
    "name": "SCSS",
    "color": "#c6538c",
-   "pct": 5.3
+   "pct": 5.2
   },
   {
    "name": "Rust",
    "color": "#dea584",
-   "pct": 4.3
+   "pct": 4.8
   },
   {
    "name": "CSS",
@@ -256,7 +256,7 @@
   {
    "name": "Python",
    "color": "#3572A5",
-   "pct": 0.5
+   "pct": 0.4
   }
  ],
  "projects": [
@@ -383,13 +383,13 @@
   },
   {
    "name": "outage-timeline",
-   "description": "",
+   "description": "Famous internet & IT outages on an animated incident-room timeline, with root causes and lessons for sysadmins",
    "url": "https://github.com/sujanchhetri/outage-timeline",
    "homepage": "https://sujanchhetri.github.io/outage-timeline/",
-   "live": false,
-   "pushed": "2026-12-14",
-   "language": "",
-   "color": "#8b949e"
+   "live": true,
+   "pushed": "2026-12-16",
+   "language": "HTML",
+   "color": "#e34c26"
   },
   {
    "name": "self-hosting-atlas",
