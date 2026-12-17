@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-17T13:41+00:00",
+ "updated": "2026-12-17T22:24+00:00",
  "repos": 64,
  "stars": 80,
- "contributions": 72,
+ "contributions": 73,
  "weeks": [
   {
    "week": "2025-12-14",
@@ -214,44 +214,44 @@
   },
   {
    "week": "2026-12-13",
-   "count": 72
+   "count": 73
   }
  ],
  "languages": [
   {
    "name": "HTML",
    "color": "#e34c26",
-   "pct": 59.7
+   "pct": 59.2
   },
   {
    "name": "JavaScript",
    "color": "#f1e05a",
-   "pct": 18.1
+   "pct": 17.6
   },
   {
    "name": "TypeScript",
    "color": "#3178c6",
-   "pct": 7.4
-  },
-  {
-   "name": "SCSS",
-   "color": "#c6538c",
-   "pct": 5.2
+   "pct": 8.0
   },
   {
    "name": "Rust",
    "color": "#dea584",
-   "pct": 4.8
+   "pct": 5.6
+  },
+  {
+   "name": "SCSS",
+   "color": "#c6538c",
+   "pct": 5.1
   },
   {
    "name": "CSS",
    "color": "#663399",
-   "pct": 3.2
+   "pct": 3.1
   },
   {
    "name": "Java",
    "color": "#b07219",
-   "pct": 1.0
+   "pct": 0.9
   },
   {
    "name": "Python",
@@ -396,10 +396,10 @@
    "description": "",
    "url": "https://github.com/sujanchhetri/self-hosting-atlas",
    "homepage": "https://sujanchhetri.github.io/self-hosting-atlas/",
-   "live": false,
-   "pushed": "2026-12-14",
-   "language": "",
-   "color": "#8b949e"
+   "live": true,
+   "pushed": "2026-12-17",
+   "language": "HTML",
+   "color": "#e34c26"
   },
   {
    "name": "linux-command-trainer",
