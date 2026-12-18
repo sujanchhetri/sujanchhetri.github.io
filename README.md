@@ -2,11 +2,11 @@
 
 <p align="center">
   My portfolio: IT support → system administration, from Darwin, NT.<br/>
-  <a href="https://sujanchhetri.github.io"><b>Visit the live site →</b></a>
+  <a href="https://sujan.najusdigital.com"><b>Visit the live site → sujan.najusdigital.com</b></a>
 </p>
 
 <p align="center">
-  <a href="https://sujanchhetri.github.io"><img src="img/preview.jpg" width="100%" alt="Portfolio preview" /></a>
+  <a href="https://sujan.najusdigital.com"><img src="img/preview.jpg" width="100%" alt="Portfolio preview" /></a>
 </p>
 
 <p align="center">

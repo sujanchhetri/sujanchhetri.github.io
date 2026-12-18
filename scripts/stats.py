@@ -2,7 +2,7 @@
 
 Run nightly by .github/workflows/stats.yml. Needs GITHUB_TOKEN and USERNAME.
 """
-import json, os, urllib.request
+import json, os, re, urllib.request
 from collections import Counter
 from datetime import datetime, timezone
 
@@ -34,6 +34,11 @@ fragment R on Repository {
 }"""
 
 SKIP = {"sujanchhetri", "sujanchhetri.github.io"}   # the profile and this site
+SITE = "https://sujan.najusdigital.com/"            # custom domain of the GitHub Pages sites
+
+def on_site(url):
+    """GitHub Pages addresses now live under the custom domain."""
+    return re.sub(r"^https://sujanchhetri\.github\.io/", SITE, url or "", flags=re.I)
 
 # The sysadmin site series, in release order. Empty repos show as "coming soon".
 SERIES = ["site-status", "sysadmin-toolkit", "outage-timeline",
@@ -55,7 +60,7 @@ def series(login):
             continue
         lang = r["primaryLanguage"] or {}
         out.append({"name": r["name"], "description": r["description"] or "", "url": r["url"],
-                    "homepage": r["homepageUrl"] or f"https://{login}.github.io/{name}/",
+                    "homepage": on_site(r["homepageUrl"]) or f"{SITE}{name}/",
                     "live": not r["isEmpty"], "pushed": r["pushedAt"][:10] if r["pushedAt"] else "",
                     "language": lang.get("name", ""), "color": lang.get("color") or "#8b949e"})
     return out
@@ -71,7 +76,7 @@ def projects(login):
         lang = r["primaryLanguage"] or {}
         out.append({
             "name": r["name"], "description": r["description"] or "", "url": r["url"],
-            "homepage": r["homepageUrl"] or "", "stars": r["stargazerCount"], "pushed": r["pushedAt"][:10],
+            "homepage": on_site(r["homepageUrl"]), "stars": r["stargazerCount"], "pushed": r["pushedAt"][:10],
             "language": lang.get("name", ""), "color": lang.get("color") or "#8b949e",
             "pinned": r in user["pinnedItems"]["nodes"],
         })

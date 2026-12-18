@@ -114,6 +114,8 @@ requestAnimationFrame(frame);
 
 /* ---------- scripts viewer ---------- */
 const REPO='https://github.com/sujanchhetri/sujanchhetri.github.io/blob/main/';
+const HOST='https://sujan.najusdigital.com/';
+const onHost=u=>String(u||'').replace(/^https:\/\/sujanchhetri\.github\.io\//i,HOST);
 const files=[
  {name:'New-LabUsers.ps1',lang:'ps',path:'scripts/lab/New-LabUsers.ps1',desc:'PowerShell · bulk-creates AD users, OUs and groups from a CSV, with -WhatIf and logging'},
  {name:'delta-backup.sh',lang:'sh',path:'scripts/lab/delta-backup.sh',desc:'Bash · nightly snapshot backup for delta, with container health checks and retention'},
@@ -251,7 +253,7 @@ const BLURBS={
 const car=document.getElementById('car'),cview=document.getElementById('cview'),cdots=document.getElementById('cdots'),cplay=document.getElementById('cplay');
 const seriesEl=document.getElementById('seriesList');
 const DUR=7000;let slides=[],cur=0,timer=null;const holds=new Set();
-const siteUrl=r=>/^https:\/\//.test(r.homepage||'')?r.homepage:'https://sujanchhetri.github.io/'+r.name+'/';
+const siteUrl=r=>/^https:\/\//.test(r.homepage||'')?onHost(r.homepage):HOST+r.name+'/';
 function slideHTML(r){
   const b=BLURBS[r.name]||{kick:'Sysadmin series',text:r.description||'',pts:[]},u=siteUrl(r),n=esc(r.name);
   return `<div class="feat slide" data-name="${n}"><a class="shot" href="${esc(u)}" data-win="${n}"><img src="${esc(u)}assets/preview-desktop.png" alt="${n} preview" loading="lazy"><span class="livepill"><span class="dot"></span>Live</span></a>
@@ -322,7 +324,7 @@ fetch('data/stats.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
       return `<div class="card pc"><div class="top"><h3>${esc(r.name)}</h3>${r.pinned?'<span class="pin">Pinned</span>':fresh?'<span class="new">New</span>':''}</div>
         <p${r.description?'':' class="empty"'}>${esc(r.description||'Description coming soon.')}</p>
         <div class="meta">${r.language?`<span><i style="background:${col}"></i>${esc(r.language)}</span>`:''}${r.stars?`<span>★ ${Number(r.stars)}</span>`:''}<span>updated ${ago(r.pushed)}</span></div>
-        <div class="acts">${r.homepage?`<a class="live" href="${esc(safe(r.homepage))}"${/^https:\/\/sujanchhetri\.github\.io\//.test(r.homepage)?` data-win="${esc(r.name)}"`:''}>Live site</a>`:''}<a href="${esc(safe(r.url))}">Code</a></div></div>`};
+        <div class="acts">${r.homepage?`<a class="live" href="${esc(safe(onHost(r.homepage)))}"${onHost(r.homepage).startsWith(HOST)?` data-win="${esc(r.name)}"`:''}>Live site</a>`:''}<a href="${esc(safe(r.url))}">Code</a></div></div>`};
     pjEl.innerHTML=d.projects.slice(0,8).map(card).join('')+(keep?keep.outerHTML:'');
     const pu=document.getElementById('pjupd');if(pu)pu.textContent='Last checked '+new Date(d.updated).toLocaleDateString('en-AU',{day:'numeric',month:'short'})+'.';
     pjEl.querySelectorAll('.card').forEach((c,i)=>{c.style.transitionDelay=(i*0.07)+'s';c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')})});
