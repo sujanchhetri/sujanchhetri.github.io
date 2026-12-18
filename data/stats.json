@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-18T13:16+00:00",
+ "updated": "2026-12-18T22:21+00:00",
  "repos": 64,
  "stars": 80,
- "contributions": 77,
+ "contributions": 78,
  "weeks": [
   {
    "week": "2025-12-14",
@@ -214,39 +214,39 @@
   },
   {
    "week": "2026-12-13",
-   "count": 77
+   "count": 78
   }
  ],
  "languages": [
   {
    "name": "HTML",
    "color": "#e34c26",
-   "pct": 59.2
+   "pct": 58.6
   },
   {
    "name": "JavaScript",
    "color": "#f1e05a",
-   "pct": 17.6
+   "pct": 17.1
   },
   {
    "name": "TypeScript",
    "color": "#3178c6",
-   "pct": 8.0
+   "pct": 8.8
   },
   {
    "name": "Rust",
    "color": "#dea584",
-   "pct": 5.6
+   "pct": 6.0
   },
   {
    "name": "SCSS",
    "color": "#c6538c",
-   "pct": 5.1
+   "pct": 4.9
   },
   {
    "name": "CSS",
    "color": "#663399",
-   "pct": 3.1
+   "pct": 3.0
   },
   {
    "name": "Java",
@@ -406,10 +406,10 @@
    "description": "",
    "url": "https://github.com/sujanchhetri/linux-command-trainer",
    "homepage": "https://sujanchhetri.github.io/linux-command-trainer/",
-   "live": false,
-   "pushed": "2026-12-14",
-   "language": "",
-   "color": "#8b949e"
+   "live": true,
+   "pushed": "2026-12-18",
+   "language": "TypeScript",
+   "color": "#3178c6"
   },
   {
    "name": "ports-protocols-explorer",
