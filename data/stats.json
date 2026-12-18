@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-17T22:24+00:00",
+ "updated": "2026-12-18T13:16+00:00",
  "repos": 64,
  "stars": 80,
- "contributions": 73,
+ "contributions": 77,
  "weeks": [
   {
    "week": "2025-12-14",
@@ -214,7 +214,7 @@
   },
   {
    "week": "2026-12-13",
-   "count": 73
+   "count": 77
   }
  ],
  "languages": [
@@ -367,7 +367,7 @@
    "url": "https://github.com/sujanchhetri/site-status",
    "homepage": "https://sujanchhetri.github.io/site-status/",
    "live": true,
-   "pushed": "2026-12-17",
+   "pushed": "2026-12-18",
    "language": "Rust",
    "color": "#dea584"
   },
@@ -393,7 +393,7 @@
   },
   {
    "name": "self-hosting-atlas",
-   "description": "",
+   "description": "Searchable guide to 40 self-hosted apps with official specs, compose snippets and a build-your-stack planner",
    "url": "https://github.com/sujanchhetri/self-hosting-atlas",
    "homepage": "https://sujanchhetri.github.io/self-hosting-atlas/",
    "live": true,
