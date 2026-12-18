@@ -179,11 +179,127 @@ function spark(weeks){
    <path class="ln" pathLength="1" d="${d}" fill="none" stroke="url(#sl)" stroke-width="3" stroke-linecap="round"/>
    ${v[best]?`<circle cx="${X(best)}" cy="${Y(v[best])}" r="5" fill="#0d1117" stroke="#3fb950" stroke-width="2.5"/>`:''}${months.join('')}`;
 }
+/* ---------- in-site windows ---------- */
+const winsEl=document.getElementById('wins'),dockEl=document.getElementById('dock');
+const wins=new Map();let zTop=100,cascade=0;
+const mobile=()=>matchMedia('(max-width:700px)').matches;
+function focusWin(w){wins.forEach(x=>x.el.classList.remove('focus'));w.el.style.zIndex=++zTop;w.el.classList.add('focus')}
+function openWin(url,title){
+  const key=url.replace(/#.*$/,'');
+  if(wins.has(key)){const w=wins.get(key);restoreWin(w);return}
+  const el=document.createElement('div');el.className='win';el.setAttribute('role','dialog');el.setAttribute('aria-label',title+' window');
+  const vw=innerWidth,vh=innerHeight,W=Math.min(1100,vw*.82),H=Math.min(760,vh*.8),off=(cascade++%5)*28;
+  Object.assign(el.style,{left:Math.max(8,(vw-W)/2+off)+'px',top:Math.max(8,(vh-H)/2+off-10)+'px',width:W+'px',height:H+'px'});
+  el.innerHTML=`<div class="wbar"><div class="lights"><button type="button" class="x" aria-label="Close ${esc(title)}"><span>×</span></button><button type="button" class="m" aria-label="Minimise ${esc(title)}"><span>−</span></button><button type="button" class="z" aria-label="Maximise ${esc(title)}"><span>+</span></button></div><div class="wtitle"><b>${esc(title)}</b><i>${esc(url.replace(/^https:\/\//,''))}</i></div><a class="wnew" href="${esc(url)}" target="_blank" rel="noopener">Open in new tab ↗</a></div><div class="wbody"><div class="load">Loading ${esc(title)}…</div><iframe title="${esc(title)}" src="${esc(url)}" loading="eager"></iframe></div><div class="wres" aria-hidden="true"></div>`;
+  winsEl.appendChild(el);
+  const w={el,key,title,chip:null};wins.set(key,w);focusWin(w);
+  const fr=el.querySelector('iframe');fr.addEventListener('load',()=>{const l=el.querySelector('.load');if(l)l.remove()});
+  el.addEventListener('pointerdown',()=>focusWin(w));
+  el.querySelector('.x').onclick=()=>closeWin(w);
+  el.querySelector('.m').onclick=()=>minWin(w);
+  el.querySelector('.z').onclick=()=>el.classList.toggle('max');
+  el.querySelector('.wbar').addEventListener('dblclick',e=>{if(!e.target.closest('button,a'))el.classList.toggle('max')});
+  // drag by the title bar
+  const bar=el.querySelector('.wbar');
+  bar.addEventListener('pointerdown',e=>{
+    if(e.target.closest('button,a')||mobile()||el.classList.contains('max'))return;
+    const sx=e.clientX,sy=e.clientY,ox=el.offsetLeft,oy=el.offsetTop;el.classList.add('drag');bar.setPointerCapture(e.pointerId);
+    const mv=ev=>{el.style.left=Math.min(innerWidth-160,Math.max(0,ox+ev.clientX-sx))+'px';el.style.top=Math.min(innerHeight-42,Math.max(0,oy+ev.clientY-sy))+'px'};
+    const up=()=>{el.classList.remove('drag');bar.removeEventListener('pointermove',mv);bar.removeEventListener('pointerup',up)};
+    bar.addEventListener('pointermove',mv);bar.addEventListener('pointerup',up);
+  });
+  // resize from the corner
+  const rs=el.querySelector('.wres');
+  rs.addEventListener('pointerdown',e=>{
+    e.preventDefault();const sx=e.clientX,sy=e.clientY,ow=el.offsetWidth,oh=el.offsetHeight;el.classList.add('drag');rs.setPointerCapture(e.pointerId);
+    const mv=ev=>{el.style.width=Math.max(320,ow+ev.clientX-sx)+'px';el.style.height=Math.max(220,oh+ev.clientY-sy)+'px'};
+    const up=()=>{el.classList.remove('drag');rs.removeEventListener('pointermove',mv);rs.removeEventListener('pointerup',up)};
+    rs.addEventListener('pointermove',mv);rs.addEventListener('pointerup',up);
+  });
+  el.querySelector('.x').focus({preventScroll:true});
+  carPause('win');
+}
+function minWin(w){
+  w.el.classList.add('min');w.el.classList.remove('focus');
+  if(!w.chip){w.chip=document.createElement('button');w.chip.type='button';w.chip.textContent=w.title;w.chip.setAttribute('aria-label','Restore '+w.title);w.chip.onclick=()=>restoreWin(w);dockEl.appendChild(w.chip)}
+  w.chip.focus({preventScroll:true});winsChanged();
+}
+function restoreWin(w){w.el.classList.remove('min');if(w.chip){w.chip.remove();w.chip=null}focusWin(w);w.el.querySelector('.x').focus({preventScroll:true});carPause('win')}
+function closeWin(w){w.el.remove();if(w.chip)w.chip.remove();wins.delete(w.key);winsChanged()}
+function winsChanged(){if(![...wins.values()].some(w=>!w.el.classList.contains('min')))carResume('win')}
+addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  const open=[...wins.values()].filter(w=>!w.el.classList.contains('min')).sort((a,b)=>b.el.style.zIndex-a.el.style.zIndex);
+  if(open[0]){e.preventDefault();closeWin(open[0])}
+});
+// any link marked data-win opens in a window (Ctrl/Cmd/middle-click still opens a real tab)
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[data-win]');
+  if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button!==0)return;
+  e.preventDefault();openWin(a.href,a.dataset.win);
+});
+
+/* ---------- sysadmin series: auto-rotating showcase ---------- */
+const BLURBS={
+ 'site-status':{kick:'Uptime monitoring',text:'A status page for my own websites. A GitHub Actions workflow checks every site every 15 minutes, records response time and SSL expiry, and rebuilds the page from that history.',pts:['90-day uptime bars and 48-hour response-time charts for each site','SSL countdowns that turn amber, then red, as expiry gets close','An incident log built automatically from failed checks','Auto-refresh with pause, filters and sorting']},
+ 'sysadmin-toolkit':{kick:'Everyday tools',text:'Ten small sysadmin tools on one page. Everything runs in the browser, so nothing you type is sent anywhere.',pts:['Subnet, chmod and byte-size calculators','Cron explainer with the next six run times','Base64, URL and hex encoder, plus a JWT reader','SHA hashes, passwords and UUIDs generated locally']},
+ 'outage-timeline':{kick:'Incident history',text:'Famous internet and IT outages on one animated incident-room timeline: what broke, why, and what sysadmins should learn from it.',pts:['29 incidents from 2012 to 2026, each with its root cause and source','Root-cause chart and duration bars on a log scale','Filter by category: config, DNS/BGP, deploys, capacity, security','On-call bingo and a shareable card for each outage']},
+ 'self-hosting-atlas':{kick:'Homelab planning',text:'A searchable guide to 40 popular self-hosted apps, with official hardware figures, compose snippets from the docs, and a build-your-stack planner.',pts:['Media, photos, files, DNS, security, monitoring and more','RAM and CPU only where the project officially states them','Planner checks your picks against a Pi, an old laptop or a mini PC','Writes a combined docker-compose.yml for your stack']},
+ 'linux-command-trainer':{kick:'Linux practice',text:'An interactive trainer for 80 everyday Linux commands, grouped by the problem you are solving, with an animated CRT terminal.',pts:['12 real scenarios, from "disk is full" to "network not working"','Real output captured on Ubuntu 24.04, plus a danger level for each command','Quiz that accepts flags in any order','Progress rings and a printable cheat sheet']},
+ 'ports-protocols-explorer':{kick:'Coming soon',text:'The last site in the series.',pts:[]}
+};
+const car=document.getElementById('car'),cview=document.getElementById('cview'),cdots=document.getElementById('cdots'),cplay=document.getElementById('cplay');
 const seriesEl=document.getElementById('seriesList');
-const renderSeries=list=>{seriesEl.innerHTML=list.map((r,i)=>r.live
-  ?`<a class="sv live" href="${esc(/^https:\/\//.test(r.homepage)?r.homepage:r.url)}"><span class="n">${String(i+1).padStart(2,'0')}</span><b>${esc(r.name)}</b><small>● Live</small></a>`
-  :`<a class="sv soon" href="${esc(r.url)}"><span class="n">${String(i+1).padStart(2,'0')}</span><b>${esc(r.name)}</b><small>Coming soon</small></a>`).join('')};
-renderSeries([['site-status',1],['sysadmin-toolkit'],['outage-timeline'],['self-hosting-atlas'],['linux-command-trainer'],['ports-protocols-explorer']].map(([n,l])=>({name:n,live:!!l,url:'https://github.com/sujanchhetri/'+n,homepage:'https://sujanchhetri.github.io/'+n+'/'})));
+const DUR=7000;let slides=[],cur=0,timer=null;const holds=new Set();
+const siteUrl=r=>/^https:\/\//.test(r.homepage||'')?r.homepage:'https://sujanchhetri.github.io/'+r.name+'/';
+function slideHTML(r){
+  const b=BLURBS[r.name]||{kick:'Sysadmin series',text:r.description||'',pts:[]},u=siteUrl(r),n=esc(r.name);
+  return `<div class="feat slide" data-name="${n}"><a class="shot" href="${esc(u)}" data-win="${n}"><img src="${esc(u)}assets/preview-desktop.png" alt="${n} preview" loading="lazy"><span class="livepill"><span class="dot"></span>Live</span></a>
+  <div class="ftxt"><p class="kick">${esc(b.kick)}</p><h3>${n}</h3><p>${esc(b.text||r.description||'')}</p>${b.pts.length?`<ul class="ticks">${b.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+  <div class="btns"><a class="btn p" href="${esc(u)}" data-win="${n}">Open ${n}</a><a class="btn" href="https://github.com/sujanchhetri/${n}">Code</a></div></div></div>`;
+}
+function renderSeries(list){
+  const live=list.filter(r=>r.live);
+  if(live.length){
+    cview.innerHTML=live.map(slideHTML).join('');
+    // fall back to the copy in this repo, then to a plain label, if a preview image is missing
+    cview.querySelectorAll('.shot img').forEach(img=>img.addEventListener('error',()=>{
+      const nm=img.closest('.slide').dataset.name;
+      if(nm==='site-status'&&!img.dataset.f){img.dataset.f=1;img.src='img/site-status.jpg';return}
+      img.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:nm}));
+    },{once:false}));
+    slides=[...cview.children];
+    cdots.innerHTML=live.map((r,i)=>`<button type="button" role="tab" aria-label="${esc(r.name)}" aria-selected="${i===0}"></button>`).join('');
+  }
+  seriesEl.innerHTML=list.map((r,i)=>{const li=live.indexOf(r);return r.live
+    ?`<a class="sv live" href="${esc(siteUrl(r))}" data-win="${esc(r.name)}" data-i="${li}"><span class="n">${String(i+1).padStart(2,'0')}</span><b>${esc(r.name)}</b><small>● Live · open</small><span class="bar"></span></a>`
+    :`<a class="sv soon" href="https://github.com/sujanchhetri/${esc(r.name)}"><span class="n">${String(i+1).padStart(2,'0')}</span><b>${esc(r.name)}</b><small>Coming soon</small></a>`}).join('');
+  seriesEl.querySelectorAll('.sv.live').forEach(a=>{a.addEventListener('mouseenter',()=>carGo(+a.dataset.i,true));a.addEventListener('focus',()=>carGo(+a.dataset.i,true))});
+  cur=Math.min(cur,Math.max(0,slides.length-1));carShow(cur);
+}
+function carShow(i){
+  if(!slides.length)return;
+  slides.forEach((s,j)=>{s.classList.toggle('on',j===i);s.classList.toggle('out',j!==i&&j===cur&&j!==i)});
+  [...cdots.children].forEach((d,j)=>d.setAttribute('aria-selected',j===i));
+  seriesEl.querySelectorAll('.sv.live').forEach(a=>{const on=+a.dataset.i===i;a.classList.toggle('sel',on);a.classList.remove('run');if(on&&carRunning()){void a.offsetWidth;a.classList.add('run')}});
+  cur=i;
+}
+const carRunning=()=>!holds.size&&slides.length>1;
+function carGo(i,user){if(!slides.length)return;carShow((i+slides.length)%slides.length);if(user)carRestart()}
+function carRestart(){clearInterval(timer);timer=null;if(carRunning()){timer=setInterval(()=>carGo(cur+1),DUR)}carShow(cur)}
+function carPause(why){holds.add(why);carRestart()}
+function carResume(why){holds.delete(why);carRestart()}
+document.getElementById('cprev').onclick=()=>carGo(cur-1,true);
+document.getElementById('cnext').onclick=()=>carGo(cur+1,true);
+cdots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)carGo([...cdots.children].indexOf(b),true)});
+cplay.onclick=()=>{const paused=cplay.getAttribute('aria-pressed')==='true';cplay.setAttribute('aria-pressed',!paused);cplay.setAttribute('aria-label',paused?'Pause slideshow':'Play slideshow');paused?carResume('user'):carPause('user')};
+car.addEventListener('mouseenter',()=>carPause('hover'));car.addEventListener('mouseleave',()=>carResume('hover'));
+car.addEventListener('focusin',()=>carPause('focus'));car.addEventListener('focusout',e=>{if(!car.contains(e.relatedTarget))carResume('focus')});
+car.addEventListener('keydown',e=>{if(e.key==='ArrowRight')carGo(cur+1,true);if(e.key==='ArrowLeft')carGo(cur-1,true)});
+document.addEventListener('visibilitychange',()=>document.hidden?carPause('hidden'):carResume('hidden'));
+if(still)carPause('motion');
+const carIO=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?carResume('offscreen'):carPause('offscreen')),{threshold:.25});carIO.observe(car);
+renderSeries(['site-status','sysadmin-toolkit','outage-timeline','self-hosting-atlas','linux-command-trainer','ports-protocols-explorer'].map((n,i)=>({name:n,live:i<5})));
 let stats=null;
 const sparkRO=new ResizeObserver(()=>stats&&spark(stats.weeks));
 fetch('data/stats.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
@@ -206,7 +322,7 @@ fetch('data/stats.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
       return `<div class="card pc"><div class="top"><h3>${esc(r.name)}</h3>${r.pinned?'<span class="pin">Pinned</span>':fresh?'<span class="new">New</span>':''}</div>
         <p${r.description?'':' class="empty"'}>${esc(r.description||'Description coming soon.')}</p>
         <div class="meta">${r.language?`<span><i style="background:${col}"></i>${esc(r.language)}</span>`:''}${r.stars?`<span>★ ${Number(r.stars)}</span>`:''}<span>updated ${ago(r.pushed)}</span></div>
-        <div class="acts">${r.homepage?`<a class="live" href="${esc(safe(r.homepage))}">Live site</a>`:''}<a href="${esc(safe(r.url))}">Code</a></div></div>`};
+        <div class="acts">${r.homepage?`<a class="live" href="${esc(safe(r.homepage))}"${/^https:\/\/sujanchhetri\.github\.io\//.test(r.homepage)?` data-win="${esc(r.name)}"`:''}>Live site</a>`:''}<a href="${esc(safe(r.url))}">Code</a></div></div>`};
     pjEl.innerHTML=d.projects.slice(0,8).map(card).join('')+(keep?keep.outerHTML:'');
     const pu=document.getElementById('pjupd');if(pu)pu.textContent='Last checked '+new Date(d.updated).toLocaleDateString('en-AU',{day:'numeric',month:'short'})+'.';
     pjEl.querySelectorAll('.card').forEach((c,i)=>{c.style.transitionDelay=(i*0.07)+'s';c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')})});

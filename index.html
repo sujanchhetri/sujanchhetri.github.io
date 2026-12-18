@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sujan Chhetri portfolio</title>
-<meta name="claude:search" content="Features a six-part sysadmin site series led by an uptime status page. Latest projects grid auto-updated from GitHub with pinned and new badges and live site links. Includes a tabbed code viewer of PowerShell and Bash lab scripts and a live GitHub activity chart. Round portrait photo with a spinning gradient ring. Animated network background, rotating job titles, counting stats, a scrolling skills ribbon and sections that slide in. A personal portfolio site for an IT support professional moving into system administration. It opens with a live typing terminal, then shows a drawn homelab network map, a sysadmin learning roadmap with progress, skills, certifications, experience and projects. Dark GitHub-style developer theme with blue, purple and green accents, like a developer profile or personal homepage.">
+<meta name="claude:search" content="Series sites rotate in an auto-playing showcase and open inside draggable desktop-style windows with minimise, maximise and close buttons and a dock. Features a six-part sysadmin site series led by an uptime status page. Latest projects grid auto-updated from GitHub with pinned and new badges and live site links. Includes a tabbed code viewer of PowerShell and Bash lab scripts and a live GitHub activity chart. Round portrait photo with a spinning gradient ring. Animated network background, rotating job titles, counting stats, a scrolling skills ribbon and sections that slide in. A personal portfolio site for an IT support professional moving into system administration. It opens with a live typing terminal, then shows a drawn homelab network map, a sysadmin learning roadmap with progress, skills, certifications, experience and projects. Dark GitHub-style developer theme with blue, purple and green accents, like a developer profile or personal homepage.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -110,9 +110,11 @@
 
 <section class="band" id="series" style="background:#010409;border-block:1px solid var(--line)"><div class="in">
   <h2>Sysadmin site series</h2>
-  <p class="lead">Six small sites, each showing one part of running systems. They're all hosted on GitHub Pages and built with Rust, TypeScript and GitHub Actions. They launch one at a time, and this list updates itself every night.</p>
-  <div class="feat rv">
-    <a class="shot" href="https://sujanchhetri.github.io/site-status/"><img src="img/site-status.jpg" alt="site-status uptime page showing all systems operational, uptime bars and response times" loading="lazy"><span class="livepill"><span class="dot"></span>Live</span></a>
+  <p class="lead">Six small sites, each showing one part of running systems. They're all hosted on GitHub Pages and built with Rust, TypeScript and GitHub Actions. They launch one at a time, and this list updates itself every night. Click any site to open it in a window right here.</p>
+  <div class="car rv" id="car" role="region" aria-roledescription="carousel" aria-label="Sysadmin site series showcase">
+    <div class="cview" id="cview" aria-live="off">
+  <div class="feat slide on">
+    <a class="shot" href="https://sujanchhetri.github.io/site-status/" data-win="site-status"><img src="img/site-status.jpg" alt="site-status uptime page showing all systems operational, uptime bars and response times" loading="lazy"><span class="livepill"><span class="dot"></span>Live</span></a>
     <div class="ftxt">
       <h3>site-status</h3>
       <p>A status page for my own websites. A GitHub Actions workflow checks every site every 15 minutes, records the response time and SSL expiry, and rebuilds the page from that history.</p>
@@ -122,9 +124,12 @@
         <li>An incident log built automatically from failed checks</li>
         <li>A Rust probe and page builder, with TypeScript in the browser</li>
       </ul>
-      <div class="btns"><a class="btn p" href="https://sujanchhetri.github.io/site-status/">Open status page</a><a class="btn" href="https://github.com/sujanchhetri/site-status">Code</a></div>
+      <div class="btns"><a class="btn p" href="https://sujanchhetri.github.io/site-status/" data-win="site-status">Open status page</a><a class="btn" href="https://github.com/sujanchhetri/site-status">Code</a></div>
       <p class="badges"><img src="https://github.com/sujanchhetri/site-status/actions/workflows/probe.yml/badge.svg" alt="Probe workflow status" height="20"> <img src="https://github.com/sujanchhetri/site-status/actions/workflows/check.yml/badge.svg" alt="Check workflow status" height="20"></p>
     </div>
+  </div>
+    </div>
+    <div class="cctl"><button type="button" class="cbtn" id="cprev" aria-label="Previous site">&#8249;</button><div class="cdots" id="cdots" role="tablist" aria-label="Choose a site"></div><button type="button" class="cbtn" id="cnext" aria-label="Next site">&#8250;</button><button type="button" class="cbtn play" id="cplay" aria-label="Pause slideshow" aria-pressed="false"><span></span></button></div>
   </div>
   <div class="series rv" id="seriesList"></div>
 </div></section>
@@ -195,6 +200,8 @@
 <div class="in small">© 2026 Sujan Chhetri · Built by hand, served from GitHub</div>
 </footer>
 
+<div id="wins" aria-live="polite"></div>
+<nav id="dock" aria-label="Minimised windows"></nav>
 <script src="js/main.js"></script>
 </body>
 </html>
