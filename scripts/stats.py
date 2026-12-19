@@ -94,6 +94,24 @@ def gql(variables, query=None):
         raise SystemExit(body["errors"])
     return body["data"]["user"]
 
+def write_sitemap(data, path="sitemap.xml"):
+    """Portfolio home plus every project page served under the custom domain."""
+    today = datetime.now(timezone.utc).date().isoformat()
+    urls = [(SITE, today, "1.0")]
+    for r in data.get("series", []) + data.get("projects", []):
+        home = r.get("homepage", "")
+        if r.get("live", True) and home.startswith(SITE) and home != SITE:
+            urls.append((home, r.get("pushed") or today, "0.7"))
+    seen, body = set(), []
+    for loc, mod, pri in urls:
+        if loc in seen:
+            continue
+        seen.add(loc)
+        body.append(f"  <url><loc>{loc}</loc><lastmod>{mod}</lastmod><priority>{pri}</priority></url>")
+    with open(path, "w") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                + "\n".join(body) + "\n</urlset>\n")
+
 def main():
     login, cursor = os.environ["USERNAME"], None
     stars, langs, colours, repos, cal = 0, Counter(), {}, 0, None
@@ -128,6 +146,7 @@ def main():
     os.makedirs("data", exist_ok=True)
     with open("data/stats.json", "w") as f:
         json.dump(data, f, indent=1)
+    write_sitemap(data)
     print(f"{repos} repos, {stars} stars, {data['contributions']} contributions, {len(data['projects'])} projects")
 
 if __name__ == "__main__":

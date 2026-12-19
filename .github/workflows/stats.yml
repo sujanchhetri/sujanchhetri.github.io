@@ -20,5 +20,5 @@ jobs:
         run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
-          git add data/stats.json
+          git add data/stats.json sitemap.xml
           git diff --cached --quiet || (git commit -m "Refresh stats" && git push)
