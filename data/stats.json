@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-18T22:21+00:00",
+ "updated": "2026-12-19T12:42+00:00",
  "repos": 64,
  "stars": 80,
- "contributions": 78,
+ "contributions": 86,
  "weeks": [
   {
    "week": "2025-12-14",
@@ -214,24 +214,24 @@
   },
   {
    "week": "2026-12-13",
-   "count": 78
+   "count": 86
   }
  ],
  "languages": [
   {
    "name": "HTML",
    "color": "#e34c26",
-   "pct": 58.6
+   "pct": 58.3
   },
   {
    "name": "JavaScript",
    "color": "#f1e05a",
-   "pct": 17.1
+   "pct": 17.4
   },
   {
    "name": "TypeScript",
    "color": "#3178c6",
-   "pct": 8.8
+   "pct": 8.7
   },
   {
    "name": "Rust",
@@ -246,7 +246,7 @@
   {
    "name": "CSS",
    "color": "#663399",
-   "pct": 3.0
+   "pct": 3.2
   },
   {
    "name": "Java",
@@ -256,7 +256,7 @@
   {
    "name": "Python",
    "color": "#3572A5",
-   "pct": 0.4
+   "pct": 0.5
   }
  ],
  "projects": [
@@ -367,7 +367,7 @@
    "url": "https://github.com/sujanchhetri/site-status",
    "homepage": "https://sujan.najusdigital.com/site-status/",
    "live": true,
-   "pushed": "2026-12-18",
+   "pushed": "2026-12-19",
    "language": "Rust",
    "color": "#dea584"
   },
@@ -403,7 +403,7 @@
   },
   {
    "name": "linux-command-trainer",
-   "description": "",
+   "description": "Interactive Linux command trainer: 80 commands in 12 real-world scenarios, an animated CRT terminal, a quiz and a printable cheat sheet.",
    "url": "https://github.com/sujanchhetri/linux-command-trainer",
    "homepage": "https://sujan.najusdigital.com/linux-command-trainer/",
    "live": true,
