@@ -1,13 +1,9 @@
 {
- "updated": "2026-12-19T21:37+00:00",
- "repos": 64,
+ "updated": "2026-12-20T12:47+00:00",
+ "repos": 65,
  "stars": 80,
- "contributions": 86,
+ "contributions": 92,
  "weeks": [
-  {
-   "week": "2025-12-14",
-   "count": 0
-  },
   {
    "week": "2025-12-21",
    "count": 0
@@ -214,39 +210,43 @@
   },
   {
    "week": "2026-12-13",
-   "count": 86
+   "count": 87
+  },
+  {
+   "week": "2026-12-20",
+   "count": 5
   }
  ],
  "languages": [
   {
    "name": "HTML",
    "color": "#e34c26",
-   "pct": 58.3
+   "pct": 55.4
   },
   {
    "name": "JavaScript",
    "color": "#f1e05a",
-   "pct": 17.4
+   "pct": 16.2
   },
   {
    "name": "TypeScript",
    "color": "#3178c6",
-   "pct": 8.7
+   "pct": 12.2
   },
   {
    "name": "Rust",
    "color": "#dea584",
-   "pct": 6.0
+   "pct": 6.5
   },
   {
    "name": "SCSS",
    "color": "#c6538c",
-   "pct": 4.9
+   "pct": 4.6
   },
   {
    "name": "CSS",
    "color": "#663399",
-   "pct": 3.2
+   "pct": 3.8
   },
   {
    "name": "Java",
@@ -256,10 +256,21 @@
   {
    "name": "Python",
    "color": "#3572A5",
-   "pct": 0.5
+   "pct": 0.4
   }
  ],
  "projects": [
+  {
+   "name": "tech-career-roadmap",
+   "description": "Find your path into tech: a 9-question quiz that matches you with 21 tech careers and gives you a step-by-step roadmap, plus job market and visa notes for 14 countries.",
+   "url": "https://github.com/sujanchhetri/tech-career-roadmap",
+   "homepage": "http://sujan.najusdigital.com/tech-career-roadmap/",
+   "stars": 0,
+   "pushed": "2026-12-20",
+   "language": "TypeScript",
+   "color": "#3178c6",
+   "pinned": false
+  },
   {
    "name": "keystrum",
    "description": "Typing tutor played like a rhythm game \u2014 letters fall down finger-coloured lanes, Guitar Hero style. Web, Windows, macOS & Linux (Rust + Tauri).",
@@ -286,7 +297,7 @@
    "name": "nepal-dynasties",
    "description": "Interactive timeline of Nepal's dynasties and rulers, from the legendary Gopal kings to the Republic, with BS/AD dates. Pure HTML,CSS,TypeScript & Rust. \ud83c\uddf3\ud83c\uddf5",
    "url": "https://github.com/sujanchhetri/nepal-dynasties",
-   "homepage": "https://sujan.najusdigital.com/nepal-dynasties/",
+   "homepage": "http://sujan.najusdigital.com/nepal-dynasties/",
    "stars": 0,
    "pushed": "2026-12-14",
    "language": "HTML",
@@ -297,7 +308,7 @@
    "name": "anime-watch-order",
    "description": "\ud83d\udcfa Anime watch orders: One Piece, Jujutsu Kaisen and Demon Slayer, with canon and filler marked, films placed where they belong, skip lists, a progress tracker that remembers your episodes, and time left to watch. Built with Rust + TypeScript.",
    "url": "https://github.com/sujanchhetri/anime-watch-order",
-   "homepage": "https://sujan.najusdigital.com/anime-watch-order/",
+   "homepage": "http://sujan.najusdigital.com/anime-watch-order/",
    "stars": 0,
    "pushed": "2026-12-14",
    "language": "HTML",
@@ -308,7 +319,7 @@
    "name": "game-of-the-year-timeline",
    "description": "Animated timeline of every Game of the Year winner and nominee at The Game Awards (2014\u20132026), plus BAFTA, DICE, Golden Joystick and GDC. Built with Rust, HTML + CSS & TypeScript .",
    "url": "https://github.com/sujanchhetri/game-of-the-year-timeline",
-   "homepage": "https://sujan.najusdigital.com/game-of-the-year-timeline/",
+   "homepage": "http://sujan.najusdigital.com/game-of-the-year-timeline/",
    "stars": 0,
    "pushed": "2026-12-13",
    "language": "HTML",
@@ -319,7 +330,7 @@
    "name": "doomsday-watch-tree",
    "description": "Watch-order tree for Avengers: Doomsday: the 15 MCU titles to see first, in pure HTML + CSS",
    "url": "https://github.com/sujanchhetri/doomsday-watch-tree",
-   "homepage": "https://sujan.najusdigital.com/doomsday-watch-tree/",
+   "homepage": "http://sujan.najusdigital.com/doomsday-watch-tree/",
    "stars": 0,
    "pushed": "2026-12-13",
    "language": "HTML",
@@ -347,17 +358,6 @@
    "language": "JavaScript",
    "color": "#f1e05a",
    "pinned": false
-  },
-  {
-   "name": "NEPSE_scraper",
-   "description": "Script to scrape NEPSE data",
-   "url": "https://github.com/sujanchhetri/NEPSE_scraper",
-   "homepage": "https://sujan.najusdigital.com/NEPSE_scraper/",
-   "stars": 1,
-   "pushed": "2023-04-14",
-   "language": "HTML",
-   "color": "#e34c26",
-   "pinned": false
   }
  ],
  "series": [
@@ -365,9 +365,9 @@
    "name": "site-status",
    "description": "Uptime for Sujan Chhetri's sites, checked every 15 min by GitHub Actions",
    "url": "https://github.com/sujanchhetri/site-status",
-   "homepage": "https://sujan.najusdigital.com/site-status/",
+   "homepage": "http://sujan.najusdigital.com/site-status/",
    "live": true,
-   "pushed": "2026-12-19",
+   "pushed": "2026-12-20",
    "language": "Rust",
    "color": "#dea584"
   },
@@ -375,7 +375,7 @@
    "name": "sysadmin-toolkit",
    "description": "Offline sysadmin calculators (subnet, chmod, cron, timestamps, bytes, passwords). Rust compiled to WebAssembly.",
    "url": "https://github.com/sujanchhetri/sysadmin-toolkit",
-   "homepage": "https://sujan.najusdigital.com/sysadmin-toolkit/",
+   "homepage": "http://sujan.najusdigital.com/sysadmin-toolkit/",
    "live": true,
    "pushed": "2026-12-15",
    "language": "TypeScript",
@@ -385,7 +385,7 @@
    "name": "outage-timeline",
    "description": "Famous internet & IT outages on an animated incident-room timeline, with root causes and lessons for sysadmins",
    "url": "https://github.com/sujanchhetri/outage-timeline",
-   "homepage": "https://sujan.najusdigital.com/outage-timeline/",
+   "homepage": "http://sujan.najusdigital.com/outage-timeline/",
    "live": true,
    "pushed": "2026-12-16",
    "language": "HTML",
@@ -395,7 +395,7 @@
    "name": "self-hosting-atlas",
    "description": "Searchable guide to 40 self-hosted apps with official specs, compose snippets and a build-your-stack planner",
    "url": "https://github.com/sujanchhetri/self-hosting-atlas",
-   "homepage": "https://sujan.najusdigital.com/self-hosting-atlas/",
+   "homepage": "http://sujan.najusdigital.com/self-hosting-atlas/",
    "live": true,
    "pushed": "2026-12-17",
    "language": "HTML",
@@ -405,7 +405,7 @@
    "name": "linux-command-trainer",
    "description": "Interactive Linux command trainer: 80 commands in 12 real-world scenarios, an animated CRT terminal, a quiz and a printable cheat sheet.",
    "url": "https://github.com/sujanchhetri/linux-command-trainer",
-   "homepage": "https://sujan.najusdigital.com/linux-command-trainer/",
+   "homepage": "http://sujan.najusdigital.com/linux-command-trainer/",
    "live": true,
    "pushed": "2026-12-18",
    "language": "TypeScript",
@@ -413,13 +413,13 @@
   },
   {
    "name": "ports-protocols-explorer",
-   "description": "",
+   "description": "Interactive explorer of 64 network ports and 6 animated protocol flows, sourced from IANA and the RFCs",
    "url": "https://github.com/sujanchhetri/ports-protocols-explorer",
-   "homepage": "https://sujan.najusdigital.com/ports-protocols-explorer/",
-   "live": false,
-   "pushed": "2026-12-14",
-   "language": "",
-   "color": "#8b949e"
+   "homepage": "http://sujan.najusdigital.com/ports-protocols-explorer/",
+   "live": true,
+   "pushed": "2026-12-19",
+   "language": "TypeScript",
+   "color": "#3178c6"
   }
  ]
 }
