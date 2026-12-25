@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-24T23:11+00:00",
+ "updated": "2026-12-25T14:14+00:00",
  "repos": 66,
  "stars": 80,
- "contributions": 93,
+ "contributions": 123,
  "weeks": [
   {
    "week": "2025-12-21",
@@ -214,44 +214,44 @@
   },
   {
    "week": "2026-12-20",
-   "count": 6
+   "count": 36
   }
  ],
  "languages": [
   {
    "name": "HTML",
    "color": "#e34c26",
-   "pct": 53.6
+   "pct": 49.0
   },
   {
    "name": "JavaScript",
    "color": "#f1e05a",
-   "pct": 19.0
+   "pct": 25.7
   },
   {
    "name": "TypeScript",
    "color": "#3178c6",
-   "pct": 11.8
+   "pct": 10.7
   },
   {
    "name": "Rust",
    "color": "#dea584",
-   "pct": 6.3
+   "pct": 5.7
   },
   {
    "name": "SCSS",
    "color": "#c6538c",
-   "pct": 4.4
+   "pct": 4.0
   },
   {
    "name": "CSS",
    "color": "#663399",
-   "pct": 3.6
+   "pct": 3.3
   },
   {
    "name": "Java",
    "color": "#b07219",
-   "pct": 0.8
+   "pct": 0.9
   },
   {
    "name": "Python",
@@ -262,13 +262,24 @@
  "projects": [
   {
    "name": "namlo-road-to-everest",
-   "description": "A 2D platformer set across Nepal, named after the head strap porters use to carry a doko basket. World 1 is Pokhara. Plain JavaScript modules on a canvas, no build step and no game library.",
+   "description": "Named after the head strap porters use to carry a doko basket. Your grandfather carried loads to Everest Base Camp all his life but never stood on the summit, and he will not say why. Take his khada and the flag of Nepal there for him, and find the missing pages of his notebook on the way.",
    "url": "https://github.com/sujanchhetri/namlo-road-to-everest",
    "homepage": "http://sujan.najusdigital.com/namlo-road-to-everest/",
    "stars": 0,
-   "pushed": "2026-12-24",
+   "pushed": "2026-12-25",
    "language": "JavaScript",
    "color": "#f1e05a",
+   "pinned": false
+  },
+  {
+   "name": "keystrum",
+   "description": "Typing tutor played like a rhythm game \u2014 letters fall down finger-coloured lanes, Guitar Hero style. Web, Windows, macOS & Linux (Rust + Tauri).",
+   "url": "https://github.com/sujanchhetri/keystrum",
+   "homepage": "https://sujanchhetri.itch.io/keystrum",
+   "stars": 0,
+   "pushed": "2026-12-25",
+   "language": "HTML",
+   "color": "#e34c26",
    "pinned": false
   },
   {
@@ -280,17 +291,6 @@
    "pushed": "2026-12-20",
    "language": "TypeScript",
    "color": "#3178c6",
-   "pinned": false
-  },
-  {
-   "name": "keystrum",
-   "description": "Typing tutor played like a rhythm game \u2014 letters fall down finger-coloured lanes, Guitar Hero style. Web, Windows, macOS & Linux (Rust + Tauri).",
-   "url": "https://github.com/sujanchhetri/keystrum",
-   "homepage": "https://sujanchhetri.itch.io/keystrum",
-   "stars": 0,
-   "pushed": "2026-12-15",
-   "language": "HTML",
-   "color": "#e34c26",
    "pinned": false
   },
   {
@@ -367,7 +367,7 @@
    "url": "https://github.com/sujanchhetri/site-status",
    "homepage": "http://sujan.najusdigital.com/site-status/",
    "live": true,
-   "pushed": "2026-12-24",
+   "pushed": "2026-12-25",
    "language": "Rust",
    "color": "#dea584"
   },
