@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T13:53+00:00",
+ "updated": "2026-12-27T22:36+00:00",
  "repos": 66,
  "stars": 80,
  "contributions": 158,
@@ -261,6 +261,17 @@
  ],
  "projects": [
   {
+   "name": "namlo-road-to-everest",
+   "description": "Named after the head strap porters use to carry a doko basket. Your grandfather carried loads to Everest Base Camp all his life but never stood on the summit, and he will not say why. Take his khada and the flag of Nepal there for him, and find the missing pages of his notebook on the way.",
+   "url": "https://github.com/sujanchhetri/namlo-road-to-everest",
+   "homepage": "https://sujanchhetri.itch.io/namlo-road-to-everest",
+   "stars": 0,
+   "pushed": "2026-12-27",
+   "language": "JavaScript",
+   "color": "#f1e05a",
+   "pinned": false
+  },
+  {
    "name": "keystrum",
    "description": "Typing tutor played like a rhythm game \u2014 letters fall down finger-coloured lanes, Guitar Hero style. Web, Windows, macOS & Linux (Rust + Tauri).",
    "url": "https://github.com/sujanchhetri/keystrum",
@@ -269,17 +280,6 @@
    "pushed": "2026-12-26",
    "language": "HTML",
    "color": "#e34c26",
-   "pinned": false
-  },
-  {
-   "name": "namlo-road-to-everest",
-   "description": "Named after the head strap porters use to carry a doko basket. Your grandfather carried loads to Everest Base Camp all his life but never stood on the summit, and he will not say why. Take his khada and the flag of Nepal there for him, and find the missing pages of his notebook on the way.",
-   "url": "https://github.com/sujanchhetri/namlo-road-to-everest",
-   "homepage": "https://sujanchhetri.itch.io/namlo-road-to-everest",
-   "stars": 0,
-   "pushed": "2026-12-26",
-   "language": "JavaScript",
-   "color": "#f1e05a",
    "pinned": false
   },
   {
