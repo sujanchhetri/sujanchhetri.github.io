@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-27T22:36+00:00",
+ "updated": "2026-12-28T17:10+00:00",
  "repos": 66,
  "stars": 80,
- "contributions": 158,
+ "contributions": 208,
  "weeks": [
   {
    "week": "2025-12-28",
@@ -214,44 +214,44 @@
   },
   {
    "week": "2026-12-27",
-   "count": 16
+   "count": 66
   }
  ],
  "languages": [
   {
    "name": "HTML",
    "color": "#e34c26",
-   "pct": 48.9
-  },
-  {
-   "name": "JavaScript",
-   "color": "#f1e05a",
-   "pct": 25.8
+   "pct": 42.2
   },
   {
    "name": "TypeScript",
    "color": "#3178c6",
-   "pct": 10.6
+   "pct": 32.1
+  },
+  {
+   "name": "JavaScript",
+   "color": "#f1e05a",
+   "pct": 12.9
   },
   {
    "name": "Rust",
    "color": "#dea584",
-   "pct": 5.8
+   "pct": 5.0
   },
   {
    "name": "SCSS",
    "color": "#c6538c",
-   "pct": 4.0
+   "pct": 3.5
   },
   {
    "name": "CSS",
    "color": "#663399",
-   "pct": 3.3
+   "pct": 2.9
   },
   {
    "name": "Java",
    "color": "#b07219",
-   "pct": 1.0
+   "pct": 0.8
   },
   {
    "name": "Python",
@@ -266,9 +266,9 @@
    "url": "https://github.com/sujanchhetri/namlo-road-to-everest",
    "homepage": "https://sujanchhetri.itch.io/namlo-road-to-everest",
    "stars": 0,
-   "pushed": "2026-12-27",
-   "language": "JavaScript",
-   "color": "#f1e05a",
+   "pushed": "2026-12-28",
+   "language": "TypeScript",
+   "color": "#3178c6",
    "pinned": false
   },
   {
@@ -367,7 +367,7 @@
    "url": "https://github.com/sujanchhetri/site-status",
    "homepage": "http://sujan.najusdigital.com/site-status/",
    "live": true,
-   "pushed": "2026-12-27",
+   "pushed": "2026-12-28",
    "language": "Rust",
    "color": "#dea584"
   },
