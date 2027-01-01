@@ -3,7 +3,7 @@ const P='<span class="g">sujan</span><span class="m">@</span><span class="g">del
 const steps=[
  ['whoami','<span>Sujan Chhetri</span><span class="m"> · IT Support → SysAdmin · Darwin, NT</span>'],
  ['cat skills.json','{\n  <span class="k">"running"</span>:  [<span class="s">"Ubuntu Server", "Docker", "Tailscale", "Odoo ERP"</span>],\n  <span class="k">"learning"</span>: [<span class="s">"Windows Server", "Active Directory",\n               "PowerShell", "M365", "Intune", "Azure"</span>]\n}'],
- ['ls ~/homelab','<span class="b">ad-lab/  ps-onboarding/  m365-tenant/  intune/  backup-drill/  azure/</span>'],
+ ['ls ~/homelab','<span class="b">immich/  jellyfin/  tailscale/</span>'],
  ['systemctl status sujan','<span class="g">●</span> active (learning)  <span class="y">●</span> next: MD-102 → AZ-104  <span class="v">●</span> uptime: ∞']
 ];
 const tty=document.getElementById('tty');
@@ -22,15 +22,9 @@ run();
 
 const road=[
  ['Now','Home server "delta"','Ubuntu Server, Docker and CasaOS, Tailscale, external storage','run',100],
- ['Now','Uptime monitoring (site-status)','Checks 8 of my sites every 15 minutes with GitHub Actions: uptime, response times, SSL expiry and incidents','run',100],
- ['Months 1–2','Mini company network','Windows Server, AD DS, DNS/DHCP, Group Policy','next',10],
- ['Months 1–2','PowerShell onboarding script','Bulk user creation, OUs and groups from a CSV. Script drafted, testing in the AD lab next','next',30],
- ['Months 3–4','Microsoft 365 tenant','Entra ID, Exchange Online, MFA and Conditional Access','plan',0],
- ['Months 3–4','Intune device management','Enrolment, compliance policies and app deployment','plan',0],
- ['Months 5–6','Backup and recovery drill','Scheduled backups, a test restore and a written runbook','plan',0],
- ['Months 5–6','Azure mini environment','VNets, VMs, RBAC and cost controls','plan',0]
+ ['Now','Uptime monitoring (site-status)','Checks 8 of my sites every 15 minutes with GitHub Actions: uptime, response times, SSL expiry and incidents','run',100]
 ];
-const lab={run:'Running',next:'Up next',plan:'Planned'};
+const lab={run:'Running'};
 document.getElementById('road').innerHTML=road.map(([w,t,d,s,p])=>`<div class="ph"><div class="when">${w}</div><div><h3>${t}</h3><p>${d}</p><div class="track"><i style="--w:${p}%;width:${p}%"></i></div></div><span class="pill ${s}">${lab[s]}</span></div>`).join('');
 const certs=[['Google IT Support','ok'],['Microsoft IT Support Specialist','ok'],['ITIL 4 Foundation','ok'],['MD-102 · next','nx'],['AZ-104 · planned','pl']];
 document.getElementById('certs').innerHTML+=certs.map(([n,c])=>`<span class="chip ${c}">${n}</span>`).join('');
@@ -248,7 +242,7 @@ const BLURBS={
  'outage-timeline':{kick:'Incident history',text:'Famous internet and IT outages on one animated incident-room timeline: what broke, why, and what sysadmins should learn from it.',pts:['29 incidents from 2012 to 2026, each with its root cause and source','Root-cause chart and duration bars on a log scale','Filter by category: config, DNS/BGP, deploys, capacity, security','On-call bingo and a shareable card for each outage']},
  'self-hosting-atlas':{kick:'Homelab planning',text:'A searchable guide to 40 popular self-hosted apps, with official hardware figures, compose snippets from the docs, and a build-your-stack planner.',pts:['Media, photos, files, DNS, security, monitoring and more','RAM and CPU only where the project officially states them','Planner checks your picks against a Pi, an old laptop or a mini PC','Writes a combined docker-compose.yml for your stack']},
  'linux-command-trainer':{kick:'Linux practice',text:'An interactive trainer for 80 everyday Linux commands, grouped by the problem you are solving, with an animated CRT terminal.',pts:['12 real scenarios, from "disk is full" to "network not working"','Real output captured on Ubuntu 24.04, plus a danger level for each command','Quiz that accepts flags in any order','Progress rings and a printable cheat sheet']},
- 'ports-protocols-explorer':{kick:'Coming soon',text:'The last site in the series.',pts:[]}
+ 'ports-protocols-explorer':{kick:'Networking',text:'An interactive explorer of 64 network ports and 6 animated protocol flows, sourced from IANA and the RFCs.',pts:[]}
 };
 const car=document.getElementById('car'),cview=document.getElementById('cview'),cdots=document.getElementById('cdots'),cplay=document.getElementById('cplay');
 const seriesEl=document.getElementById('seriesList');
@@ -301,7 +295,7 @@ car.addEventListener('keydown',e=>{if(e.key==='ArrowRight')carGo(cur+1,true);if(
 document.addEventListener('visibilitychange',()=>document.hidden?carPause('hidden'):carResume('hidden'));
 if(still)carPause('motion');
 const carIO=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?carResume('offscreen'):carPause('offscreen')),{threshold:.25});carIO.observe(car);
-renderSeries(['site-status','sysadmin-toolkit','outage-timeline','self-hosting-atlas','linux-command-trainer','ports-protocols-explorer'].map((n,i)=>({name:n,live:i<5})));
+renderSeries(['site-status','sysadmin-toolkit','outage-timeline','self-hosting-atlas','linux-command-trainer','ports-protocols-explorer'].map(n=>({name:n,live:true})));
 let stats=null;
 const sparkRO=new ResizeObserver(()=>stats&&spark(stats.weeks));
 fetch('data/stats.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>{

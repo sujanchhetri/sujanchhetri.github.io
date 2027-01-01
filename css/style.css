@@ -46,7 +46,7 @@ nav .links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}nav .links a{co
 .ph{display:grid;grid-template-columns:150px minmax(0,1fr) 110px;gap:18px;align-items:center;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
 .ph .when{font:600 14px var(--mono);color:var(--mut)}.ph h3{margin:0 0 4px;font-size:18px}.ph p{margin:0;color:var(--mut);font-size:15px}
 .pill{justify-self:end;font-size:13px;font-weight:600;padding:5px 12px;border-radius:99px;white-space:nowrap}
-.pill.run{background:rgb(63 185 80/.15);color:var(--grn)}.pill.next{background:rgb(210 153 34/.15);color:var(--yel)}.pill.plan{background:#21262d;color:var(--mut)}
+.pill.run{background:rgb(63 185 80/.15);color:var(--grn)}
 .track{height:6px;background:#21262d;border-radius:9px;margin-top:10px;overflow:hidden}.track i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--vio),var(--grn));border-radius:9px}
 .cert{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;align-items:center}
 .cert b{margin-right:6px}
