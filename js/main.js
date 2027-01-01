@@ -1,38 +1,14 @@
 {
-const P='<span class="g">sujan</span><span class="m">@</span><span class="g">delta</span><span class="m">:</span><span class="b">~</span><span class="m">$ </span>';
-const steps=[
- ['whoami','<span>Sujan Chhetri</span><span class="m"> · IT Support → SysAdmin · Darwin, NT</span>'],
- ['cat skills.json','{\n  <span class="k">"running"</span>:  [<span class="s">"Ubuntu Server", "Docker", "Tailscale", "Odoo ERP"</span>],\n  <span class="k">"learning"</span>: [<span class="s">"Windows Server", "Active Directory",\n               "PowerShell", "M365", "Intune", "Azure"</span>]\n}'],
- ['ls ~/homelab','<span class="b">ad-lab/  ps-onboarding/  m365-tenant/  intune/  backup-drill/  azure/</span>'],
- ['systemctl status sujan','<span class="g">●</span> active (learning)  <span class="y">●</span> next: MD-102 → AZ-104  <span class="v">●</span> uptime: ∞']
-];
-const tty=document.getElementById('tty');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let html='';
-const draw=(extra)=>{tty.innerHTML=html+extra};
 const wait=ms=>new Promise(r=>setTimeout(r,still?0:ms));
-async function run(){
-  for(const [cmd,out] of steps){
-    for(let i=0;i<=cmd.length;i++){draw(P+cmd.slice(0,i)+'<span class="cur"></span>');await wait(i?55+Math.random()*50:400)}
-    html+=P+cmd+'\n'+out+'\n';draw('');await wait(450);
-  }
-  draw(P+'<span class="cur"></span>');
-}
-run();
 
 const road=[
  ['Now','Home server "delta"','Ubuntu Server, Docker and CasaOS, Tailscale, external storage','run',100],
- ['Now','Uptime monitoring (site-status)','Checks 8 of my sites every 15 minutes with GitHub Actions: uptime, response times, SSL expiry and incidents','run',100],
- ['Months 1–2','Mini company network','Windows Server, AD DS, DNS/DHCP, Group Policy','next',10],
- ['Months 1–2','PowerShell onboarding script','Bulk user creation, OUs and groups from a CSV. Script drafted, testing in the AD lab next','next',30],
- ['Months 3–4','Microsoft 365 tenant','Entra ID, Exchange Online, MFA and Conditional Access','plan',0],
- ['Months 3–4','Intune device management','Enrolment, compliance policies and app deployment','plan',0],
- ['Months 5–6','Backup and recovery drill','Scheduled backups, a test restore and a written runbook','plan',0],
- ['Months 5–6','Azure mini environment','VNets, VMs, RBAC and cost controls','plan',0]
+ ['Now','Uptime monitoring (site-status)','Checks 8 of my sites every 15 minutes with GitHub Actions: uptime, response times, SSL expiry and incidents','run',100]
 ];
-const lab={run:'Running',next:'Up next',plan:'Planned'};
-document.getElementById('road').innerHTML=road.map(([w,t,d,s,p])=>`<div class="ph"><div class="when">${w}</div><div><h3>${t}</h3><p>${d}</p><div class="track"><i style="--w:${p}%;width:${p}%"></i></div></div><span class="pill ${s}">${lab[s]}</span></div>`).join('');
-const certs=[['Google IT Support','ok'],['Microsoft IT Support Specialist','ok'],['ITIL 4 Foundation','ok'],['MD-102 · next','nx'],['AZ-104 · planned','pl']];
+const lab={run:'Running'};
+document.getElementById('road').innerHTML=road.map(([w,t,d,s,p],i)=>`<div class="ph" id="road-${i}"><div class="when">${w}</div><div><h3>${t}</h3><p>${d}</p><div class="track"><i style="--w:${p}%;width:${p}%"></i></div></div><span class="pill ${s}">${lab[s]}</span></div>`).join('');
+const certs=[['Google IT Support','ok'],['Microsoft IT Support Specialist','ok'],['ITIL 4 Foundation','ok']];
 document.getElementById('certs').innerHTML+=certs.map(([n,c])=>`<span class="chip ${c}">${n}</span>`).join('');
 const tags=(id,a)=>document.getElementById(id).innerHTML=a.map(t=>`<span>${t}</span>`).join('');
 tags('using',['Linux','Ubuntu Server','Docker','CasaOS','Tailscale','GitHub Actions','Rust','TypeScript','Odoo ERP','Microsoft 365 apps','Asset management','WordPress','PHP','JavaScript','Node.js','Git']);
@@ -87,40 +63,92 @@ addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width
 // card spotlight follows the cursor
 document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}));
 
-// network background: drifting nodes that link up, and lean towards the pointer
-const cv=document.getElementById('net'),cx=cv.getContext('2d');
-let W=0,H=0,pts=[],mouse={x:-999,y:-999};
-const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
-  const n=Math.round(Math.min(90,W*H/14000));pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,c:['#58a6ff','#d2a8ff','#3fb950'][Math.random()*3|0]}))};
-const netRO=new ResizeObserver(size);netRO.observe(cv);
-cv.parentElement.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mouse={x:e.clientX-r.left,y:e.clientY-r.top}});
-cv.parentElement.addEventListener('pointerleave',()=>mouse={x:-999,y:-999});
-const frame=()=>{
-  cx.clearRect(0,0,W,H);
-  for(const p of pts){
-    const dx=mouse.x-p.x,dy=mouse.y-p.y,d=Math.hypot(dx,dy);
-    if(d<160){p.vx+=dx/d*.012;p.vy+=dy/d*.012}
-    p.vx*=.995;p.vy*=.995;p.x+=p.vx;p.y+=p.vy;
-    if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
-  }
-  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
-    const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
-    if(d<130){cx.strokeStyle=`rgba(88,166,255,${(1-d/130)*.35})`;cx.lineWidth=1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}
-  }
-  for(const p of pts){cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,1.8,0,7);cx.fill()}
-  if(!still)requestAnimationFrame(frame);
-};
-requestAnimationFrame(frame);
+// river delta: one river leaves the portrait and splits into a channel per running project.
+// Add a line here to add a channel: [name, detail, link, series site to open in a window]
+const built=[
+ ['Home server','Ubuntu, Docker, Tailscale','#road-0'],
+ ['Uptime monitoring','Checks 8 sites','#road-1'],
+ ...[['Sysadmin toolkit','Ten browser tools','sysadmin-toolkit'],
+  ['Outage timeline','29 outages explained','outage-timeline'],
+  ['Self-hosting atlas','40 apps compared','self-hosting-atlas'],
+  ['Linux trainer','80 commands to practise','linux-command-trainer'],
+  ['Ports explorer','64 ports explained','ports-protocols-explorer']].map(([n,d,s])=>[n,d,`https://sujan.najusdigital.com/${s}/`,s])
+];
+const cv=document.getElementById('river'),cx=cv.getContext('2d'),hero=cv.parentElement;
+const mouths=document.getElementById('mouths'),ava=document.querySelector('.ava');
+mouths.innerHTML=built.map(([n,d,u,s],i)=>`<li style="--r:${(.35+.65*Math.sin(Math.PI*(i+1.6)/(built.length+1.6))).toFixed(3)}"><a href="${u}"${s?` data-win="${s}"`:''}>${n}<span>${d}</span></a></li>`).join('');
+const STRANDS=9,STEPS=90,WATER=['#58a6ff','#6cc4e8','#8fe3d6'],EARTH='#a65f3c';
+let W=0,H=0,channels=[],hot=-1,heroOn=true,raf=0,t0=0,fadeY=0;
+const ease=k=>k*k*(3-2*k);
+function layout(){
+  const o=hero.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=o.width;H=o.height;
+  cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+  const a=ava.getBoundingClientRect(),b=mouths.getBoundingClientRect(),N=built.length,mid=(N-1)/2;
+  const stacked=b.top>a.bottom;   // one column: the river enters above the list instead of leaving the portrait
+  const S=stacked?{x:b.left-o.left+34,y:b.top-o.top-14}:{x:a.left-o.left+a.width/2,y:a.top-o.top+a.height/2};
+  fadeY=stacked?S.y:0;
+  const trunk=stacked?0:b.left-o.left-S.x-30;
+  channels=[...mouths.children].map((li,i)=>{
+    const r=li.firstElementChild.getBoundingClientRect(),M={x:r.left-o.left-8,y:r.top-o.top+r.height/2};
+    const lane=i-mid,split=stacked?.04:trunk/(M.x-S.x)+.03*(mid-Math.abs(lane));   // outer channels leave the river first
+    const lines=Array.from({length:STRANDS},(_,s)=>{
+      const k=s-(STRANDS-1)/2,pts=[];
+      for(let n=0;n<=STEPS;n++){
+        const u=n/STEPS,f=Math.max(0,(u-split)/(1-split)),e=ease(f),free=Math.sin(Math.PI*f);
+        const pitch=(1+1.5*free*(1+.5*Math.sin(f*9+i*2))+1.1*f**4)*(stacked?.8:1);
+        const lanes=(lane*STRANDS*(stacked?.8:1))*(1-e);
+        const wob=free*((stacked?9:17)*Math.sin(f*8+i*1.7)+2.6*Math.sin(f*15+s*1.3+i))+(stacked?0:f**6*k*1.6);
+        if(stacked){   // falls down the left side, then bends right into each label
+          const y=S.y+(M.y-S.y)*(1-(1-u)**1.9),x=S.x+(M.x-S.x)*ease(u)**1.25;
+          pts.push([x-(lanes+k*pitch)*(1-e)*1,y+(k*pitch)*e+wob*.45]);
+        }else{
+          const X=u*(M.x-S.x),near=(1-e)*Math.min(1,u*5),breathe=1+.28*Math.sin(X/62)*near;   // bends, swells and braids
+          const river=(Math.sin(X/78)*15+Math.sin(X/31+(lane*STRANDS+k)*.55)*3.2)*near;
+          pts.push([S.x+X,S.y+(M.y-S.y)*e+(lanes+k*pitch)*breathe+wob+river]);
+        }
+      }
+      return pts;
+    });
+    return lines;
+  });
+}
+function trace(pts,end){
+  const n=end*STEPS,m=Math.floor(n);cx.beginPath();cx.moveTo(pts[0][0],pts[0][1]);
+  for(let q=1;q<=m;q++)cx.lineTo(pts[q][0],pts[q][1]);
+  if(m<STEPS){const a=pts[m],b=pts[m+1],g=n-m;cx.lineTo(a[0]+(b[0]-a[0])*g,a[1]+(b[1]-a[1])*g)}
+  cx.stroke();
+}
+function paint(now){
+  cx.clearRect(0,0,W,H);cx.lineCap='round';
+  const rise=still?1:1-(1-Math.min(1,(now-t0)/3200))**3;
+  channels.forEach((lines,i)=>{
+    const on=hot<0||hot===i;
+    lines.forEach((pts,s)=>{
+      const end=Math.min(rise,1-.012*((s*3)%5)),bank=s===0||s===STRANDS-1;   // ragged mouths, red-earth banks
+      cx.setLineDash([]);
+      if(bank){cx.lineWidth=1.2;cx.strokeStyle=EARTH;cx.globalAlpha=on?.95:.2;trace(pts,end);return}
+      cx.lineWidth=1.5;cx.strokeStyle=WATER[(s+i)%3];cx.globalAlpha=(on?.95:.25)*(.45+.55*((s*3+i*5)%8)/7);trace(pts,end);
+      if(still)return;
+      cx.setLineDash([9,90+(s*29+i*13)%47]);cx.lineDashOffset=-now*.045-(s*61.8+i*97.3)%137;cx.strokeStyle='#f0fbff';cx.globalAlpha=on?.9:.2;trace(pts,end);
+    });
+  });
+  cx.globalAlpha=1;
+  if(fadeY){const g=cx.createLinearGradient(0,fadeY,0,fadeY+46);g.addColorStop(0,'#000');g.addColorStop(1,'transparent');cx.globalCompositeOperation='destination-out';cx.fillStyle=g;cx.fillRect(0,fadeY-4,W,50);cx.globalCompositeOperation='source-over'}
+}
+function flow(now){t0=t0||now;paint(now);raf=!still&&heroOn?requestAnimationFrame(flow):0}
+const repaint=()=>{layout();if(!raf)paint(performance.now())};
+const riverRO=new ResizeObserver(repaint);[hero,mouths,ava].forEach(el=>riverRO.observe(el));
+new IntersectionObserver(([e])=>{heroOn=e.isIntersecting;if(heroOn&&!raf)raf=requestAnimationFrame(flow)}).observe(hero);
+const heat=i=>{hot=i;if(!raf)paint(performance.now())};
+[...mouths.children].forEach((li,i)=>{const a=li.firstElementChild;a.addEventListener('pointerenter',()=>heat(i));a.addEventListener('pointerleave',()=>heat(-1));a.addEventListener('focus',()=>heat(i));a.addEventListener('blur',()=>heat(-1))});
 
 /* ---------- scripts viewer ---------- */
 const REPO='https://github.com/sujanchhetri/sujanchhetri.github.io/blob/main/';
 const HOST='https://sujan.najusdigital.com/';
 const onHost=u=>String(u||'').replace(/^https:\/\/sujanchhetri\.github\.io\//i,HOST);
 const files=[
- {name:'New-LabUsers.ps1',lang:'ps',path:'scripts/lab/New-LabUsers.ps1',desc:'PowerShell · bulk-creates AD users, OUs and groups from a CSV, with -WhatIf and logging'},
  {name:'delta-backup.sh',lang:'sh',path:'scripts/lab/delta-backup.sh',desc:'Bash · nightly snapshot backup for delta, with container health checks and retention'},
- {name:'stats.py',lang:'py',path:'scripts/stats.py',desc:'Python · runs in GitHub Actions every night to refresh the stats on this page'},
- {name:'users.csv',lang:'csv',path:'scripts/lab/users.csv',desc:'Sample input for New-LabUsers.ps1 (made-up lab users)'}
+ {name:'stats.py',lang:'py',path:'scripts/stats.py',desc:'Python · runs in GitHub Actions every night to refresh the stats on this page'}
 ];
 const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KW={
@@ -248,7 +276,7 @@ const BLURBS={
  'outage-timeline':{kick:'Incident history',text:'Famous internet and IT outages on one animated incident-room timeline: what broke, why, and what sysadmins should learn from it.',pts:['29 incidents from 2012 to 2026, each with its root cause and source','Root-cause chart and duration bars on a log scale','Filter by category: config, DNS/BGP, deploys, capacity, security','On-call bingo and a shareable card for each outage']},
  'self-hosting-atlas':{kick:'Homelab planning',text:'A searchable guide to 40 popular self-hosted apps, with official hardware figures, compose snippets from the docs, and a build-your-stack planner.',pts:['Media, photos, files, DNS, security, monitoring and more','RAM and CPU only where the project officially states them','Planner checks your picks against a Pi, an old laptop or a mini PC','Writes a combined docker-compose.yml for your stack']},
  'linux-command-trainer':{kick:'Linux practice',text:'An interactive trainer for 80 everyday Linux commands, grouped by the problem you are solving, with an animated CRT terminal.',pts:['12 real scenarios, from "disk is full" to "network not working"','Real output captured on Ubuntu 24.04, plus a danger level for each command','Quiz that accepts flags in any order','Progress rings and a printable cheat sheet']},
- 'ports-protocols-explorer':{kick:'Coming soon',text:'The last site in the series.',pts:[]}
+ 'ports-protocols-explorer':{kick:'Networking',text:'An interactive explorer of 64 network ports and 6 animated protocol flows, sourced from IANA and the RFCs.',pts:[]}
 };
 const car=document.getElementById('car'),cview=document.getElementById('cview'),cdots=document.getElementById('cdots'),cplay=document.getElementById('cplay');
 const seriesEl=document.getElementById('seriesList');
@@ -301,7 +329,7 @@ car.addEventListener('keydown',e=>{if(e.key==='ArrowRight')carGo(cur+1,true);if(
 document.addEventListener('visibilitychange',()=>document.hidden?carPause('hidden'):carResume('hidden'));
 if(still)carPause('motion');
 const carIO=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?carResume('offscreen'):carPause('offscreen')),{threshold:.25});carIO.observe(car);
-renderSeries(['site-status','sysadmin-toolkit','outage-timeline','self-hosting-atlas','linux-command-trainer','ports-protocols-explorer'].map((n,i)=>({name:n,live:i<5})));
+renderSeries(['site-status','sysadmin-toolkit','outage-timeline','self-hosting-atlas','linux-command-trainer','ports-protocols-explorer'].map(n=>({name:n,live:true})));
 let stats=null;
 const sparkRO=new ResizeObserver(()=>stats&&spark(stats.weeks));
 fetch('data/stats.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
