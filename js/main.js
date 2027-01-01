@@ -2,18 +2,11 @@
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait=ms=>new Promise(r=>setTimeout(r,still?0:ms));
 
-// [when, title, detail, status, % done, short name on the hero delta]
 const road=[
- ['Now','Home server "delta"','Ubuntu Server, Docker and CasaOS, Tailscale, external storage','run',100,'Home server'],
- ['Now','Uptime monitoring (site-status)','Checks 8 of my sites every 15 minutes with GitHub Actions: uptime, response times, SSL expiry and incidents','run',100,'Uptime monitoring'],
- ['Months 1–2','Mini company network','Windows Server, AD DS, DNS/DHCP, Group Policy','next',10,'Company network'],
- ['Months 1–2','PowerShell onboarding script','Bulk user creation, OUs and groups from a CSV. Script drafted, testing in the AD lab next','next',30,'PowerShell script'],
- ['Months 3–4','Microsoft 365 tenant','Entra ID, Exchange Online, MFA and Conditional Access','plan',0,'Microsoft 365'],
- ['Months 3–4','Intune device management','Enrolment, compliance policies and app deployment','plan',0,'Intune'],
- ['Months 5–6','Backup and recovery drill','Scheduled backups, a test restore and a written runbook','plan',0,'Backup drill'],
- ['Months 5–6','Azure mini environment','VNets, VMs, RBAC and cost controls','plan',0,'Azure']
+ ['Now','Home server "delta"','Ubuntu Server, Docker and CasaOS, Tailscale, external storage','run',100],
+ ['Now','Uptime monitoring (site-status)','Checks 8 of my sites every 15 minutes with GitHub Actions: uptime, response times, SSL expiry and incidents','run',100]
 ];
-const lab={run:'Running',next:'Up next',plan:'Planned'};
+const lab={run:'Running'};
 document.getElementById('road').innerHTML=road.map(([w,t,d,s,p],i)=>`<div class="ph" id="road-${i}"><div class="when">${w}</div><div><h3>${t}</h3><p>${d}</p><div class="track"><i style="--w:${p}%;width:${p}%"></i></div></div><span class="pill ${s}">${lab[s]}</span></div>`).join('');
 const certs=[['Google IT Support','ok'],['Microsoft IT Support Specialist','ok'],['ITIL 4 Foundation','ok'],['MD-102 · next','nx'],['AZ-104 · planned','pl']];
 document.getElementById('certs').innerHTML+=certs.map(([n,c])=>`<span class="chip ${c}">${n}</span>`).join('');
@@ -70,18 +63,27 @@ addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width
 // card spotlight follows the cursor
 document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}));
 
-// river delta: one river leaves the portrait and splits into a channel per roadmap project.
-// Water fills each channel to that project's % done, so editing `road` above redraws it.
+// river delta: one river leaves the portrait and splits into a channel per running project.
+// Add a line here to add a channel: [name, detail, link, series site to open in a window]
+const built=[
+ ['Home server','Ubuntu, Docker, Tailscale','#road-0'],
+ ['Uptime monitoring','Checks 8 sites','#road-1'],
+ ...[['Sysadmin toolkit','Ten browser tools','sysadmin-toolkit'],
+  ['Outage timeline','29 outages explained','outage-timeline'],
+  ['Self-hosting atlas','40 apps compared','self-hosting-atlas'],
+  ['Linux trainer','80 commands to practise','linux-command-trainer'],
+  ['Ports explorer','64 ports explained','ports-protocols-explorer']].map(([n,d,s])=>[n,d,`https://sujan.najusdigital.com/${s}/`,s])
+];
 const cv=document.getElementById('river'),cx=cv.getContext('2d'),hero=cv.parentElement;
 const mouths=document.getElementById('mouths'),ava=document.querySelector('.ava');
-mouths.innerHTML=road.map(([,,,s,p,n],i)=>`<li style="--r:${(.35+.65*Math.sin(Math.PI*(i+1.6)/(road.length+1.6))).toFixed(3)}"><a href="#road-${i}"${p?' class="wet"':''}>${n}<span>${s==='run'?lab[s]:p?p+'% done':lab[s]}</span></a></li>`).join('');
-const STRANDS=8,STEPS=90,WATER=['#58a6ff','#6cc4e8','#8fe3d6'],EARTH='#a65f3c';
+mouths.innerHTML=built.map(([n,d,u,s],i)=>`<li style="--r:${(.35+.65*Math.sin(Math.PI*(i+1.6)/(built.length+1.6))).toFixed(3)}"><a href="${u}"${s?` data-win="${s}"`:''}>${n}<span>${d}</span></a></li>`).join('');
+const STRANDS=9,STEPS=90,WATER=['#58a6ff','#6cc4e8','#8fe3d6'],EARTH='#a65f3c';
 let W=0,H=0,channels=[],hot=-1,heroOn=true,raf=0,t0=0,fadeY=0;
 const ease=k=>k*k*(3-2*k);
 function layout(){
   const o=hero.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=o.width;H=o.height;
   cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
-  const a=ava.getBoundingClientRect(),b=mouths.getBoundingClientRect(),N=road.length,mid=(N-1)/2;
+  const a=ava.getBoundingClientRect(),b=mouths.getBoundingClientRect(),N=built.length,mid=(N-1)/2;
   const stacked=b.top>a.bottom;   // one column: the river enters above the list instead of leaving the portrait
   const S=stacked?{x:b.left-o.left+34,y:b.top-o.top-14}:{x:a.left-o.left+a.width/2,y:a.top-o.top+a.height/2};
   fadeY=stacked?S.y:0;
@@ -107,7 +109,7 @@ function layout(){
       }
       return pts;
     });
-    return{lines,split:split+(1-split)*.16,p:road[i][4]/100};   // progress counts from where the channel is clear of the river
+    return lines;
   });
 }
 function trace(pts,end){
@@ -119,11 +121,12 @@ function trace(pts,end){
 function paint(now){
   cx.clearRect(0,0,W,H);cx.lineCap='round';
   const rise=still?1:1-(1-Math.min(1,(now-t0)/3200))**3;
-  channels.forEach((c,i)=>{
-    const on=hot<0||hot===i,reach=c.split+(1-c.split)*c.p;
-    c.lines.forEach((pts,s)=>{
-      cx.setLineDash([]);cx.lineWidth=1;cx.strokeStyle=EARTH;cx.globalAlpha=on?(hot===i?1:.72):.2;trace(pts,1-.012*((s*3)%5));
-      const end=Math.max(0,Math.min(rise,reach-.012*(c.p<1?(s*5)%7:(s*3)%5)));   // ragged waterline
+  channels.forEach((lines,i)=>{
+    const on=hot<0||hot===i;
+    lines.forEach((pts,s)=>{
+      const end=Math.min(rise,1-.012*((s*3)%5)),bank=s===0||s===STRANDS-1;   // ragged mouths, red-earth banks
+      cx.setLineDash([]);
+      if(bank){cx.lineWidth=1.2;cx.strokeStyle=EARTH;cx.globalAlpha=on?.95:.2;trace(pts,end);return}
       cx.lineWidth=1.5;cx.strokeStyle=WATER[(s+i)%3];cx.globalAlpha=(on?.95:.25)*(.45+.55*((s*3+i*5)%8)/7);trace(pts,end);
       if(still)return;
       cx.setLineDash([9,90+(s*29+i*13)%47]);cx.lineDashOffset=-now*.045-(s*61.8+i*97.3)%137;cx.strokeStyle='#f0fbff';cx.globalAlpha=on?.9:.2;trace(pts,end);
@@ -275,7 +278,7 @@ const BLURBS={
  'outage-timeline':{kick:'Incident history',text:'Famous internet and IT outages on one animated incident-room timeline: what broke, why, and what sysadmins should learn from it.',pts:['29 incidents from 2012 to 2026, each with its root cause and source','Root-cause chart and duration bars on a log scale','Filter by category: config, DNS/BGP, deploys, capacity, security','On-call bingo and a shareable card for each outage']},
  'self-hosting-atlas':{kick:'Homelab planning',text:'A searchable guide to 40 popular self-hosted apps, with official hardware figures, compose snippets from the docs, and a build-your-stack planner.',pts:['Media, photos, files, DNS, security, monitoring and more','RAM and CPU only where the project officially states them','Planner checks your picks against a Pi, an old laptop or a mini PC','Writes a combined docker-compose.yml for your stack']},
  'linux-command-trainer':{kick:'Linux practice',text:'An interactive trainer for 80 everyday Linux commands, grouped by the problem you are solving, with an animated CRT terminal.',pts:['12 real scenarios, from "disk is full" to "network not working"','Real output captured on Ubuntu 24.04, plus a danger level for each command','Quiz that accepts flags in any order','Progress rings and a printable cheat sheet']},
- 'ports-protocols-explorer':{kick:'Coming soon',text:'The last site in the series.',pts:[]}
+ 'ports-protocols-explorer':{kick:'Networking',text:'An interactive explorer of 64 network ports and 6 animated protocol flows, sourced from IANA and the RFCs.',pts:[]}
 };
 const car=document.getElementById('car'),cview=document.getElementById('cview'),cdots=document.getElementById('cdots'),cplay=document.getElementById('cplay');
 const seriesEl=document.getElementById('seriesList');
@@ -328,7 +331,7 @@ car.addEventListener('keydown',e=>{if(e.key==='ArrowRight')carGo(cur+1,true);if(
 document.addEventListener('visibilitychange',()=>document.hidden?carPause('hidden'):carResume('hidden'));
 if(still)carPause('motion');
 const carIO=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?carResume('offscreen'):carPause('offscreen')),{threshold:.25});carIO.observe(car);
-renderSeries(['site-status','sysadmin-toolkit','outage-timeline','self-hosting-atlas','linux-command-trainer','ports-protocols-explorer'].map((n,i)=>({name:n,live:i<5})));
+renderSeries(['site-status','sysadmin-toolkit','outage-timeline','self-hosting-atlas','linux-command-trainer','ports-protocols-explorer'].map(n=>({name:n,live:true})));
 let stats=null;
 const sparkRO=new ResizeObserver(()=>stats&&spark(stats.weeks));
 fetch('data/stats.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>{

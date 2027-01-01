@@ -31,9 +31,9 @@
 
 ## Features
 
-- A river delta flowing from the portrait: each channel is a homelab project, filled with water to its real progress, plus rotating job titles
+- A river delta flowing from the portrait: each channel is a project I have running, plus rotating job titles
 - A drawn homelab map of my Ubuntu Server, CasaOS, Docker and Tailscale setup
-- A sysadmin roadmap with progress bars and certifications
+- The homelab projects I have running, and my certifications
 - A tabbed code viewer with syntax highlighting for the lab scripts
 - A live activity chart and language breakdown, refreshed nightly
 - Motion switches off when the visitor's device asks for reduced motion
