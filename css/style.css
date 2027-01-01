@@ -7,7 +7,6 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 h2{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0 0 8px;letter-spacing:-.02em}
 .band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}.in{max-width:1240px;margin:auto}
 .lead{color:var(--mut);max-width:64ch;margin:0 0 32px}
-.grad{height:2px;background:linear-gradient(90deg,var(--blue),var(--vio),var(--grn))}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 nav{position:sticky;top:0;z-index:5;background:rgb(13 17 23/.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .in{display:flex;align-items:center;gap:20px;padding:14px max(5vw,16px);flex-wrap:wrap;max-width:none}
@@ -24,15 +23,8 @@ nav .links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}nav .links a{co
 .loc{display:flex;gap:10px;align-items:center;margin-top:28px;color:var(--mut);font-size:14px}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--grn);box-shadow:0 0 0 0 rgb(63 185 80/.6);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 10px rgb(63 185 80/0)}100%{box-shadow:0 0 0 0 rgb(63 185 80/0)}}
-.term{background:#010409;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px -30px rgb(88 166 255/.35)}
-.term .bar{display:flex;align-items:center;gap:8px;padding:12px 14px;background:var(--bg2);position:relative}
-.term .bar span{width:12px;height:12px;border-radius:50%}
-.term .bar em{position:absolute;left:0;right:0;text-align:center;font:13px var(--mono);color:var(--mut);font-style:normal;pointer-events:none}
-.term pre{margin:0;padding:20px 22px;font:clamp(12.5px,1.25vw,14.5px)/1.75 var(--mono);min-height:400px;white-space:pre-wrap;overflow-wrap:anywhere}
-.g{color:var(--grn)}.b{color:var(--blue)}.m{color:var(--mut)}.k{color:var(--red)}.s{color:var(--str)}.y{color:var(--yel)}.v{color:var(--vio)}
-.cur{display:inline-block;width:.6em;height:1.15em;background:var(--ink);vertical-align:-.2em;animation:blink 1s step-end infinite}
 @keyframes blink{50%{opacity:0}}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.term pre{min-height:340px}}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}}
 .lab{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
 .map{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px;overflow-x:auto}
 .map svg{display:block;width:100%;min-width:560px;height:auto}
@@ -78,15 +70,23 @@ footer h2{font-size:clamp(32px,5vw,52px)}
 /* ---------- animation layer ---------- */
 #prog{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--blue),var(--vio),var(--grn))}
 nav{position:sticky}
-.herob{position:relative;isolation:isolate;overflow:hidden}
-#net{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.55}
-.herob::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,var(--bg));z-index:-1}
+.herob{position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(28px,3vw,40px)}
+/* river delta: channels are drawn on the canvas and end at each label in #mouths */
+.ph{scroll-margin-top:56px}
+#river{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.delta{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding-block:8px}
+.delta ul{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.delta li{width:184px;margin-left:calc((100% - 184px)*var(--r))}
+.delta a{display:block;padding:5px 8px;border-radius:6px;color:var(--ink);font-weight:600;font-size:15px;line-height:1.3}
+.delta a span{display:block;font-weight:400;font-size:14px;color:var(--mut)}
+.delta .wet span{color:#6cc4e8}
+.delta a:hover{text-decoration:none;background:var(--bg2)}
+.hero .delta p{margin:0;font-size:14px;line-height:1.5;max-width:44ch}
+@media(max-width:860px){.delta ul{min-height:500px}.delta li{width:168px;margin-left:calc((100% - 168px)*var(--r))}.hero .delta p{margin:0}}
 .role{font:600 clamp(18px,2vw,22px) var(--mono);color:var(--grn);margin:-4px 0 18px;min-height:1.6em}
 .caret{display:inline-block;width:2px;height:1.1em;background:var(--grn);margin-left:4px;vertical-align:-.15em;animation:blink 1s step-end infinite}
 .hero h1{background:linear-gradient(90deg,#e6edf3 30%,var(--blue),var(--vio),var(--grn),#e6edf3 70%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 8s ease-in-out infinite}
 @keyframes shine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
-.term{animation:float 6s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-8px)}}
 
 .stats{padding-block:28px;border-block:1px solid var(--line);background:var(--bg2)}
 .st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;text-align:center}
@@ -115,14 +115,13 @@ nav{position:sticky}
 @keyframes led{50%{opacity:.25}}
 .spec{transition:border-color .2s,transform .2s}.spec:hover{border-color:var(--grn);transform:translateX(4px)}
 
-/* avatar with spinning gradient ring */
+/* avatar: the source of the river */
 .ava{position:relative;width:clamp(104px,11vw,132px);aspect-ratio:1;margin-bottom:22px}
-.ava::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(from 0deg,var(--blue),var(--vio),var(--grn),var(--blue));animation:spin 6s linear infinite;z-index:-1}
+.ava::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:#6cc4e8;z-index:-1}
 .ava::after{content:"";position:absolute;inset:-1px;border-radius:50%;background:var(--bg);z-index:-1}
 .ava img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;transition:transform .4s}
 .ava:hover img{transform:scale(1.05) rotate(-2deg)}
 .ava .on{position:absolute;right:6%;bottom:6%;width:18px;height:18px;border-radius:50%;background:var(--grn);border:3px solid var(--bg);animation:pulse 2s infinite}
-@keyframes spin{to{transform:rotate(1turn)}}
 
 /* scripts viewer */
 .code{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
