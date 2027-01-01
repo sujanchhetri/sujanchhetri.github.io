@@ -8,7 +8,7 @@ const road=[
 ];
 const lab={run:'Running'};
 document.getElementById('road').innerHTML=road.map(([w,t,d,s,p],i)=>`<div class="ph" id="road-${i}"><div class="when">${w}</div><div><h3>${t}</h3><p>${d}</p><div class="track"><i style="--w:${p}%;width:${p}%"></i></div></div><span class="pill ${s}">${lab[s]}</span></div>`).join('');
-const certs=[['Google IT Support','ok'],['Microsoft IT Support Specialist','ok'],['ITIL 4 Foundation','ok'],['MD-102 · next','nx'],['AZ-104 · planned','pl']];
+const certs=[['Google IT Support','ok'],['Microsoft IT Support Specialist','ok'],['ITIL 4 Foundation','ok']];
 document.getElementById('certs').innerHTML+=certs.map(([n,c])=>`<span class="chip ${c}">${n}</span>`).join('');
 const tags=(id,a)=>document.getElementById(id).innerHTML=a.map(t=>`<span>${t}</span>`).join('');
 tags('using',['Linux','Ubuntu Server','Docker','CasaOS','Tailscale','GitHub Actions','Rust','TypeScript','Odoo ERP','Microsoft 365 apps','Asset management','WordPress','PHP','JavaScript','Node.js','Git']);
@@ -147,10 +147,8 @@ const REPO='https://github.com/sujanchhetri/sujanchhetri.github.io/blob/main/';
 const HOST='https://sujan.najusdigital.com/';
 const onHost=u=>String(u||'').replace(/^https:\/\/sujanchhetri\.github\.io\//i,HOST);
 const files=[
- {name:'New-LabUsers.ps1',lang:'ps',path:'scripts/lab/New-LabUsers.ps1',desc:'PowerShell · bulk-creates AD users, OUs and groups from a CSV, with -WhatIf and logging'},
  {name:'delta-backup.sh',lang:'sh',path:'scripts/lab/delta-backup.sh',desc:'Bash · nightly snapshot backup for delta, with container health checks and retention'},
- {name:'stats.py',lang:'py',path:'scripts/stats.py',desc:'Python · runs in GitHub Actions every night to refresh the stats on this page'},
- {name:'users.csv',lang:'csv',path:'scripts/lab/users.csv',desc:'Sample input for New-LabUsers.ps1 (made-up lab users)'}
+ {name:'stats.py',lang:'py',path:'scripts/stats.py',desc:'Python · runs in GitHub Actions every night to refresh the stats on this page'}
 ];
 const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KW={
