@@ -56,11 +56,6 @@ nav .links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}nav .links a{co
 .job.now::before{border-color:var(--grn);background:var(--grn)}
 .job h3{margin:0;font-size:19px}.job .at{color:var(--mut);font-size:15px;margin:2px 0 10px}
 .job ul{margin:0;padding-left:20px;color:var(--ink)}.job li{margin:4px 0}
-.pj{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
-.card{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--bg2);color:var(--ink);transition:border-color .2s,transform .2s}
-.card:hover{border-color:var(--blue);transform:translateY(-3px);text-decoration:none}
-.card h3{margin:0;font-size:17px;color:var(--blue)}.card p{margin:0;color:var(--mut);font-size:15px;flex:1}
-.card .meta{display:flex;gap:16px;font-size:13px;color:var(--mut)}.card .meta i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;font-style:normal}
 footer .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
 footer h2{font-size:clamp(32px,5vw,52px)}
 .cl{display:flex;flex-direction:column;gap:10px;font:15px var(--mono)}
@@ -107,9 +102,6 @@ nav{position:sticky}
 .js .track i{width:0!important;transition:width 1.6s cubic-bezier(.2,.7,.2,1) .3s}
 .js .rv.on .track i{width:var(--w)!important}
 
-.card{position:relative;overflow:hidden}
-.card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--x,50%) var(--y,50%),rgb(88 166 255/.16),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
-.card:hover::before{opacity:1}
 .led{animation:led 1.4s steps(2) infinite}.l2{animation-duration:.9s}
 @keyframes led{50%{opacity:.25}}
 .spec{transition:border-color .2s,transform .2s}.spec:hover{border-color:var(--grn);transform:translateX(4px)}
@@ -148,19 +140,7 @@ nav{position:sticky}
 .lg div{grid-column:1/-1;height:8px;border-radius:9px;background:#21262d;overflow:hidden}.lg i{display:block;height:100%;width:0;border-radius:9px;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
 @media(max-width:800px){.act{grid-template-columns:minmax(0,1fr)}}
 
-/* latest projects cards */
-.card.pc{cursor:default}
-.card.pc:hover{transform:translateY(-3px)}
-.card .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.card .pin{font-size:12px;font-weight:600;color:var(--yel);background:rgb(210 153 34/.14);padding:3px 10px;border-radius:99px;white-space:nowrap}
-.card .new{font-size:12px;font-weight:600;color:var(--grn);background:rgb(63 185 80/.14);padding:3px 10px;border-radius:99px;white-space:nowrap}
-.card .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-.card .acts a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:8px;font-size:14px;font-weight:600;border:1px solid var(--line);color:var(--ink);background:var(--bg);position:relative;z-index:1}
-.card .acts a.live{background:var(--grn);border-color:var(--grn);color:#04130a}
-.card .acts a:hover{text-decoration:none;filter:brightness(1.15)}
-.card p.empty{font-style:italic}
-
-/* sysadmin site series */
+/* showcases: sysadmin site series and latest projects */
 .feat{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center;margin-bottom:28px}
 .shot{position:relative;display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px rgb(63 185 80/.35);transition:transform .3s}
 .shot:hover{transform:translateY(-4px)}
@@ -181,8 +161,10 @@ nav{position:sticky}
 .sv b{font:600 14px var(--mono);overflow-wrap:anywhere}
 .sv small{font-size:13px;color:var(--mut);margin-top:auto}
 .sv.live small{color:var(--grn)}
+#projectList{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:1000px){.series{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:800px){.feat{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:800px){#projectList{grid-template-columns:repeat(2,minmax(0,1fr))}#projectList .sv:last-child:nth-child(odd){grid-column:1/-1}}
 @media(max-width:480px){.series{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ---------- series carousel ---------- */
@@ -201,11 +183,13 @@ nav{position:sticky}
 .ftxt .kick{font:600 14px var(--mono);color:var(--grn);margin:0 0 6px}
 .cctl{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px}
 .cbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.cctl .cbtn{flex:none}
 .cbtn:hover{border-color:var(--blue)}.cbtn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .cbtn.play span{width:12px;height:14px;border-left:4px solid var(--ink);border-right:4px solid var(--ink)}
 .cbtn.play[aria-pressed=true] span{width:0;height:0;border:0;border-left:12px solid var(--ink);border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
 .cdots{display:flex;gap:8px;align-items:center}
 .cdots button{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+@media(max-width:640px){#pcar .cdots{gap:0}#pcar .cdots button[aria-selected=true]::before{width:18px}}
 .cdots button::before{content:"";width:10px;height:10px;border-radius:99px;background:#30363d;transition:width .3s,background .3s}
 .cdots button[aria-selected=true]::before{width:28px;background:var(--grn)}
 .sv{cursor:pointer;overflow:hidden;font:inherit;text-align:left}

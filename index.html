@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <!-- Change ?v= here and on main.js whenever either file changes, so browsers never mix old and new files -->
-<link rel="stylesheet" href="css/style.css?v=9aa9fe19">
+<link rel="stylesheet" href="css/style.css?v=db5c75ac">
 </head>
 <body>
 
@@ -131,7 +131,7 @@
   <h2>Sysadmin site series</h2>
   <p class="lead">Six small sites, each showing one part of running systems. They're all hosted on GitHub Pages and built with Rust, TypeScript and GitHub Actions. This list updates itself every night. Click any site to open it in a window right here.</p>
   <div class="car rv" id="car" role="region" aria-roledescription="carousel" aria-label="Sysadmin site series showcase">
-    <div class="cview" id="cview" aria-live="off">
+    <div class="cview" aria-live="off">
   <div class="feat slide on">
     <a class="shot" href="https://sujan.najusdigital.com/site-status/" data-win="site-status"><img src="img/site-status.jpg" alt="site-status uptime page showing all systems operational, uptime bars and response times" loading="lazy"><span class="livepill"><span class="dot"></span>Live</span></a>
     <div class="ftxt">
@@ -148,7 +148,7 @@
     </div>
   </div>
     </div>
-    <div class="cctl"><button type="button" class="cbtn" id="cprev" aria-label="Previous site">&#8249;</button><div class="cdots" id="cdots" role="tablist" aria-label="Choose a site"></div><button type="button" class="cbtn" id="cnext" aria-label="Next site">&#8250;</button><button type="button" class="cbtn play" id="cplay" aria-label="Pause slideshow" aria-pressed="false"><span></span></button></div>
+    <div class="cctl"><button type="button" class="cbtn cprev" aria-label="Previous site">&#8249;</button><div class="cdots" role="tablist" aria-label="Choose a site"></div><button type="button" class="cbtn cnext" aria-label="Next site">&#8250;</button><button type="button" class="cbtn play" aria-label="Pause slideshow" aria-pressed="false"><span></span></button></div>
   </div>
   <div class="series rv" id="seriesList"></div>
 </div></section>
@@ -194,8 +194,12 @@
 
 <section class="band" id="projects" style="background:#010409;border-block:1px solid var(--line)"><div class="in">
   <h2>Latest projects</h2>
-  <p class="lead">My pinned and most recently updated repos, pulled from GitHub every night. <span id="pjupd"></span></p>
-  <div class="pj rv" id="pj"></div>
+  <p class="lead">My pinned and most recently updated repos, pulled from GitHub every night. Click a project to open it; most open in a window right here. <span id="pjupd"></span></p>
+  <div class="car rv" id="pcar" role="region" aria-roledescription="carousel" aria-label="Latest projects showcase" hidden>
+    <div class="cview" aria-live="off"></div>
+    <div class="cctl"><button type="button" class="cbtn cprev" aria-label="Previous project">&#8249;</button><div class="cdots" role="tablist" aria-label="Choose a project"></div><button type="button" class="cbtn cnext" aria-label="Next project">&#8250;</button><button type="button" class="cbtn play" aria-label="Pause slideshow" aria-pressed="false"><span></span></button></div>
+  </div>
+  <div class="series rv" id="projectList"></div>
 </div></section>
 
 <section class="band" id="activity"><div class="in">
@@ -221,6 +225,6 @@
 
 <div id="wins" aria-live="polite"></div>
 <nav id="dock" aria-label="Minimised windows"></nav>
-<script src="js/main.js?v=9aa9fe19"></script>
+<script src="js/main.js?v=db5c75ac"></script>
 </body>
 </html>

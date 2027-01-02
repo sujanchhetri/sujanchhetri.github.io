@@ -13,15 +13,6 @@ document.getElementById('certs').innerHTML+=certs.map(([n,c])=>`<span class="chi
 const tags=(id,a)=>document.getElementById(id).innerHTML=a.map(t=>`<span>${t}</span>`).join('');
 tags('using',['Linux','Ubuntu Server','Docker','CasaOS','Tailscale','GitHub Actions','Rust','TypeScript','Odoo ERP','Microsoft 365 apps','Asset management','WordPress','PHP','JavaScript','Node.js','Git']);
 tags('learning',['Windows Server','Active Directory','Group Policy','PowerShell','Entra ID','Intune','Exchange Online','Azure','Networking']);
-const pj=[
- ['Najus Digital','WordPress sites, plugins and themes for small-business clients.','https://najusdigital.com','WordPress','#21759b',''],
- ['nepal-dynasties','A timeline of Nepal\'s dynasties and rulers, styled in the colours of the national flag.','https://github.com/sujanchhetri/nepal-dynasties','HTML','#e34c26',''],
- ['blog-engine','A blogging platform API built with Node.js, Express and MongoDB.','https://github.com/sujanchhetri/blog-engine','JavaScript','#f1e05a','★ 20'],
- ['Recognito','A chatbot web app using Socket.io and the Web Speech recognition API.','https://github.com/sujanchhetri/Recognito','JavaScript','#f1e05a','★ 8'],
- ['NodeAuthenticationwithPassport.js','Node.js authentication with Passport.js.','https://github.com/sujanchhetri/NodeAuthenticationwithPassport.js','JavaScript','#f1e05a','★ 8'],
- ['bitchain','A MERN app that demonstrates how a blockchain network works.','https://github.com/sujanchhetri/bitchain','JavaScript','#f1e05a','★ 3']
-];
-document.getElementById('pj').innerHTML=pj.map(([n,d,u,l,c,s])=>`<a class="card" href="${u}"><h3>${n}</h3><p>${d}</p><div class="meta"><span><i style="background:${c}"></i>${l}</span>${s?`<span>${s}</span>`:''}</div></a>`).join('');
 
 /* ---------- animation layer ---------- */
 document.documentElement.classList.add('js');
@@ -61,7 +52,6 @@ const prog=document.getElementById('prog');
 addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
 
 // card spotlight follows the cursor
-document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}));
 
 // river delta: one river leaves the portrait and splits into a channel per running project.
 // Add a line here to add a channel: [name, detail, link, series site to open in a window]
@@ -145,7 +135,7 @@ const heat=i=>{hot=i;if(!raf)paint(performance.now())};
 /* ---------- scripts viewer ---------- */
 const REPO='https://github.com/sujanchhetri/sujanchhetri.github.io/blob/main/';
 const HOST='https://sujan.najusdigital.com/';
-const onHost=u=>String(u||'').replace(/^https:\/\/sujanchhetri\.github\.io\//i,HOST);
+const onHost=u=>String(u||'').replace(/^https?:\/\/(sujanchhetri\.github\.io|sujan\.najusdigital\.com)\//i,HOST);
 const files=[
  {name:'delta-backup.sh',lang:'sh',path:'scripts/lab/delta-backup.sh',desc:'Bash · nightly snapshot backup for delta, with container health checks and retention'},
  {name:'stats.py',lang:'py',path:'scripts/stats.py',desc:'Python · runs in GitHub Actions every night to refresh the stats on this page'}
@@ -247,16 +237,16 @@ function openWin(url,title){
     rs.addEventListener('pointermove',mv);rs.addEventListener('pointerup',up);
   });
   el.querySelector('.x').focus({preventScroll:true});
-  carPause('win');
+  cars.forEach(c=>c.pause('win'));
 }
 function minWin(w){
   w.el.classList.add('min');w.el.classList.remove('focus');
   if(!w.chip){w.chip=document.createElement('button');w.chip.type='button';w.chip.textContent=w.title;w.chip.setAttribute('aria-label','Restore '+w.title);w.chip.onclick=()=>restoreWin(w);dockEl.appendChild(w.chip)}
   w.chip.focus({preventScroll:true});winsChanged();
 }
-function restoreWin(w){w.el.classList.remove('min');if(w.chip){w.chip.remove();w.chip=null}focusWin(w);w.el.querySelector('.x').focus({preventScroll:true});carPause('win')}
+function restoreWin(w){w.el.classList.remove('min');if(w.chip){w.chip.remove();w.chip=null}focusWin(w);w.el.querySelector('.x').focus({preventScroll:true});cars.forEach(c=>c.pause('win'))}
 function closeWin(w){w.el.remove();if(w.chip)w.chip.remove();wins.delete(w.key);winsChanged()}
-function winsChanged(){if(![...wins.values()].some(w=>!w.el.classList.contains('min')))carResume('win')}
+function winsChanged(){if(![...wins.values()].some(w=>!w.el.classList.contains('min')))cars.forEach(c=>c.resume('win'))}
 addEventListener('keydown',e=>{
   if(e.key!=='Escape')return;
   const open=[...wins.values()].filter(w=>!w.el.classList.contains('min')).sort((a,b)=>b.el.style.zIndex-a.el.style.zIndex);
@@ -269,72 +259,96 @@ document.addEventListener('click',e=>{
   e.preventDefault();openWin(a.href,a.dataset.win);
 });
 
-/* ---------- sysadmin series: auto-rotating showcase ---------- */
+/* ---------- auto-rotating showcases: sysadmin series and latest projects ---------- */
 const BLURBS={
  'site-status':{kick:'Uptime monitoring',text:'A status page for my own websites. A GitHub Actions workflow checks every site every 15 minutes, records response time and SSL expiry, and rebuilds the page from that history.',pts:['90-day uptime bars and 48-hour response-time charts for each site','SSL countdowns that turn amber, then red, as expiry gets close','An incident log built automatically from failed checks','Auto-refresh with pause, filters and sorting']},
  'sysadmin-toolkit':{kick:'Everyday tools',text:'Ten small sysadmin tools on one page. Everything runs in the browser, so nothing you type is sent anywhere.',pts:['Subnet, chmod and byte-size calculators','Cron explainer with the next six run times','Base64, URL and hex encoder, plus a JWT reader','SHA hashes, passwords and UUIDs generated locally']},
  'outage-timeline':{kick:'Incident history',text:'Famous internet and IT outages on one animated incident-room timeline: what broke, why, and what sysadmins should learn from it.',pts:['29 incidents from 2012 to 2026, each with its root cause and source','Root-cause chart and duration bars on a log scale','Filter by category: config, DNS/BGP, deploys, capacity, security','On-call bingo and a shareable card for each outage']},
  'self-hosting-atlas':{kick:'Homelab planning',text:'A searchable guide to 40 popular self-hosted apps, with official hardware figures, compose snippets from the docs, and a build-your-stack planner.',pts:['Media, photos, files, DNS, security, monitoring and more','RAM and CPU only where the project officially states them','Planner checks your picks against a Pi, an old laptop or a mini PC','Writes a combined docker-compose.yml for your stack']},
  'linux-command-trainer':{kick:'Linux practice',text:'An interactive trainer for 80 everyday Linux commands, grouped by the problem you are solving, with an animated CRT terminal.',pts:['12 real scenarios, from "disk is full" to "network not working"','Real output captured on Ubuntu 24.04, plus a danger level for each command','Quiz that accepts flags in any order','Progress rings and a printable cheat sheet']},
- 'ports-protocols-explorer':{kick:'Networking',text:'An interactive explorer of 64 network ports and 6 animated protocol flows, sourced from IANA and the RFCs.',pts:[]}
+ 'ports-protocols-explorer':{kick:'Networking',text:'An interactive explorer of 64 network ports and 6 animated protocol flows, sourced from IANA and the RFCs.',pts:[]},
+ // latest projects: url overrides the repo's homepage so the site can open in a window
+ 'namlo-road-to-everest':{kick:'2D platformer',text:"A free platformer set across Nepal. Carry your grandfather's flag to the top of Everest and find the missing pages of his notebook on the way.",pts:['9 worlds, 36 stages and 8 bosses','Play in the browser, or download for Windows, macOS, Linux or Android']},
+ 'tech-career-roadmap':{kick:'Career quiz',text:'Answer 9 quick questions, get matched with tech careers that suit you, and follow a step-by-step roadmap.',pts:['21 tech careers, each with its own roadmap','Job market and visa notes for 14 countries','Free, with no sign-up']},
+ 'keystrum':{kick:'Typing game',url:HOST+'keystrum/',text:'A typing tutor played like a rhythm game. Letters fall down finger-coloured lanes, and you strike each key as it crosses the line.',pts:['Six languages, including Nepali and Hindi','QWERTY, Dvorak and Colemak layouts','Flow mode keeps the beat, Learn mode waits for each key','Runs on the web, Windows, macOS and Linux']},
+ 'nepal-cricket-journey':{kick:'Cricket history',text:"The Rhinos' Journey: Nepal cricket from 1946 to today on an animated timeline.",pts:['20 sourced milestones','Player cards and filters','A share card for every moment']},
+ 'nepal-dynasties':{kick:'History timeline',text:"An interactive timeline of Nepal's rulers, from the legendary Gopal kings to the Republic.",pts:['10 dynasties and 51 rulers','Dates in both AD and BS','Read it in English or Nepali','Tick off each ruler as you learn them']},
+ 'anime-watch-order':{kick:'Watch guide',text:'Watch orders for One Piece, Jujutsu Kaisen and Demon Slayer, with films placed where they belong.',pts:['Canon and filler marked, with skip lists','A progress tracker that remembers your episodes','Works out the time you have left to watch']},
+ 'game-of-the-year-timeline':{kick:'Gaming history',text:'An animated timeline of every Game of the Year winner and nominee at The Game Awards since 2014.',pts:['Also covers BAFTA, DICE, Golden Joystick and GDC','Search every category and nominee','Mark the games you have played']},
+ 'doomsday-watch-tree':{kick:'Watch guide',text:'The 15 titles to see before Avengers: Doomsday, grouped by the story each one feeds.',pts:['Must-watch and recommended titles marked','Numbered in release order','Tap a card to mark it watched']},
+ 'Najus Digital':{kick:'Freelance web development',url:'https://najusdigital.com/',img:'img/projects/najus-digital.jpg',text:'WordPress sites, plugins and themes for small-business clients.',pts:[]}
 };
-const car=document.getElementById('car'),cview=document.getElementById('cview'),cdots=document.getElementById('cdots'),cplay=document.getElementById('cplay');
-const seriesEl=document.getElementById('seriesList');
-const DUR=7000;let slides=[],cur=0,timer=null;const holds=new Set();
-const siteUrl=r=>/^https:\/\//.test(r.homepage||'')?onHost(r.homepage):HOST+r.name+'/';
-function slideHTML(r){
-  const b=BLURBS[r.name]||{kick:'Sysadmin series',text:r.description||'',pts:[]},u=siteUrl(r),n=esc(r.name);
-  return `<div class="feat slide" data-name="${n}"><a class="shot" href="${esc(u)}" data-win="${n}"><img src="${esc(u)}assets/preview-desktop.png" alt="${n} preview" loading="lazy"><span class="livepill"><span class="dot"></span>Live</span></a>
+const DUR=7000,cars=[];
+const siteUrl=r=>(BLURBS[r.name]||{}).url||(/^https?:\/\//.test(r.homepage||'')?onHost(r.homepage):HOST+r.name+'/');
+// links on this domain open in a window, anything else is a normal link
+const winAttr=r=>siteUrl(r).startsWith(HOST)?` data-win="${esc(r.name)}"`:'';
+function slideHTML(r,kick,local){
+  const b=BLURBS[r.name]||{kick,text:r.description||'',pts:[]},u=siteUrl(r),n=esc(r.name),remote=u.startsWith(HOST)?u+'assets/preview-desktop.png':'';
+  return `<div class="feat slide" data-name="${n}"><a class="shot" href="${esc(u)}"${winAttr(r)}><img src="${esc(local?local(r):remote)}" data-next="${esc(local?remote:r.name==='site-status'?'img/site-status.jpg':'')}" alt="${n} preview" loading="lazy"><span class="livepill"><span class="dot"></span>Live</span></a>
   <div class="ftxt"><p class="kick">${esc(b.kick)}</p><h3>${n}</h3><p>${esc(b.text||r.description||'')}</p>${b.pts.length?`<ul class="ticks">${b.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
-  <div class="btns"><a class="btn p" href="${esc(u)}" data-win="${n}">Open ${n}</a><a class="btn" href="https://github.com/sujanchhetri/${n}">Code</a></div></div></div>`;
+  <div class="btns"><a class="btn p" href="${esc(u)}"${winAttr(r)}>Open ${n}</a>${r.code===false?'':`<a class="btn" href="https://github.com/sujanchhetri/${n}">Code</a>`}</div></div></div>`;
 }
-function renderSeries(list){
-  const live=list.filter(r=>r.live);
-  if(live.length){
-    cview.innerHTML=live.map(slideHTML).join('');
-    // fall back to the copy in this repo, then to a plain label, if a preview image is missing
-    cview.querySelectorAll('.shot img').forEach(img=>img.addEventListener('error',()=>{
-      const nm=img.closest('.slide').dataset.name;
-      if(nm==='site-status'&&!img.dataset.f){img.dataset.f=1;img.src='img/site-status.jpg';return}
-      img.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:nm}));
-    },{once:false}));
-    slides=[...cview.children];
-    cdots.innerHTML=live.map((r,i)=>`<button type="button" role="tab" aria-label="${esc(r.name)}" aria-selected="${i===0}"></button>`).join('');
+/* root: the .car element, listEl: its tile list. opts: kick (default label), local (preview image in this repo), live and idle (tile notes) */
+function showcase(root,listEl,opts){
+  const view=root.querySelector('.cview'),dots=root.querySelector('.cdots'),playBtn=root.querySelector('.play');
+  const holds=new Set();let slides=[],cur=0,timer=null;
+  const running=()=>!holds.size&&slides.length>1;
+  function show(i){
+    if(!slides.length)return;
+    slides.forEach((s,j)=>s.classList.toggle('on',j===i));
+    [...dots.children].forEach((d,j)=>d.setAttribute('aria-selected',j===i));
+    listEl.querySelectorAll('.sv.live').forEach(a=>{const on=+a.dataset.i===i;a.classList.toggle('sel',on);a.classList.remove('run');if(on&&running()){void a.offsetWidth;a.classList.add('run')}});
+    cur=i;
   }
-  seriesEl.innerHTML=list.map((r,i)=>{const li=live.indexOf(r);return r.live
-    ?`<a class="sv live" href="${esc(siteUrl(r))}" data-win="${esc(r.name)}" data-i="${li}"><span class="n">${String(i+1).padStart(2,'0')}</span><b>${esc(r.name)}</b><small>● Live · open</small><span class="bar"></span></a>`
-    :`<a class="sv soon" href="https://github.com/sujanchhetri/${esc(r.name)}"><span class="n">${String(i+1).padStart(2,'0')}</span><b>${esc(r.name)}</b><small>Coming soon</small></a>`}).join('');
-  seriesEl.querySelectorAll('.sv.live').forEach(a=>{a.addEventListener('mouseenter',()=>carGo(+a.dataset.i,true));a.addEventListener('focus',()=>carGo(+a.dataset.i,true))});
-  cur=Math.min(cur,Math.max(0,slides.length-1));carShow(cur);
+  function go(i,user){if(!slides.length)return;show((i+slides.length)%slides.length);if(user)restart()}
+  function restart(){clearInterval(timer);timer=null;if(running())timer=setInterval(()=>go(cur+1),DUR);show(cur)}
+  const pause=why=>{holds.add(why);restart()},resume=why=>{holds.delete(why);restart()};
+  function render(list){
+    const live=list.filter(r=>r.live);
+    root.hidden=!live.length;
+    if(live.length){
+      view.innerHTML=live.map(r=>slideHTML(r,opts.kick,opts.local)).join('');
+      // if a preview image is missing, try the next source, then fall back to a plain label
+      view.querySelectorAll('.shot img').forEach(img=>img.addEventListener('error',()=>{
+        const next=img.dataset.next;
+        if(next){img.dataset.next='';img.src=next;return}
+        img.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:img.closest('.slide').dataset.name}));
+      }));
+      slides=[...view.children];
+      dots.innerHTML=live.map((r,i)=>`<button type="button" role="tab" aria-label="${esc(r.name)}" aria-selected="${i===0}"></button>`).join('');
+    }
+    listEl.innerHTML=list.map((r,i)=>{const no=`<span class="n">${String(i+1).padStart(2,'0')}</span><b>${esc(r.name)}</b>`;return r.live
+      ?`<a class="sv live" href="${esc(siteUrl(r))}"${winAttr(r)} data-i="${live.indexOf(r)}">${no}<small>● ${esc(opts.live(r))}</small><span class="bar"></span></a>`
+      :`<a class="sv soon" href="https://github.com/sujanchhetri/${esc(r.name)}">${no}<small>${esc(opts.idle)}</small></a>`}).join('');
+    listEl.querySelectorAll('.sv.live').forEach(a=>['mouseenter','focus'].forEach(ev=>a.addEventListener(ev,()=>go(+a.dataset.i,true))));
+    cur=Math.min(cur,Math.max(0,slides.length-1));show(cur);
+  }
+  root.querySelector('.cprev').onclick=()=>go(cur-1,true);
+  root.querySelector('.cnext').onclick=()=>go(cur+1,true);
+  dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go([...dots.children].indexOf(b),true)});
+  playBtn.onclick=()=>{const paused=playBtn.getAttribute('aria-pressed')==='true';playBtn.setAttribute('aria-pressed',!paused);playBtn.setAttribute('aria-label',paused?'Pause slideshow':'Play slideshow');paused?resume('user'):pause('user')};
+  root.addEventListener('mouseenter',()=>pause('hover'));root.addEventListener('mouseleave',()=>resume('hover'));
+  root.addEventListener('focusin',()=>pause('focus'));root.addEventListener('focusout',e=>{if(!root.contains(e.relatedTarget))resume('focus')});
+  root.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1,true);if(e.key==='ArrowLeft')go(cur-1,true)});
+  document.addEventListener('visibilitychange',()=>document.hidden?pause('hidden'):resume('hidden'));
+  if(still)pause('motion');
+  new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?resume('offscreen'):pause('offscreen')),{threshold:.25}).observe(root);
+  const c={render,pause,resume};cars.push(c);return c;
 }
-function carShow(i){
-  if(!slides.length)return;
-  slides.forEach((s,j)=>{s.classList.toggle('on',j===i);s.classList.toggle('out',j!==i&&j===cur&&j!==i)});
-  [...cdots.children].forEach((d,j)=>d.setAttribute('aria-selected',j===i));
-  seriesEl.querySelectorAll('.sv.live').forEach(a=>{const on=+a.dataset.i===i;a.classList.toggle('sel',on);a.classList.remove('run');if(on&&carRunning()){void a.offsetWidth;a.classList.add('run')}});
-  cur=i;
-}
-const carRunning=()=>!holds.size&&slides.length>1;
-function carGo(i,user){if(!slides.length)return;carShow((i+slides.length)%slides.length);if(user)carRestart()}
-function carRestart(){clearInterval(timer);timer=null;if(carRunning()){timer=setInterval(()=>carGo(cur+1),DUR)}carShow(cur)}
-function carPause(why){holds.add(why);carRestart()}
-function carResume(why){holds.delete(why);carRestart()}
-document.getElementById('cprev').onclick=()=>carGo(cur-1,true);
-document.getElementById('cnext').onclick=()=>carGo(cur+1,true);
-cdots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)carGo([...cdots.children].indexOf(b),true)});
-cplay.onclick=()=>{const paused=cplay.getAttribute('aria-pressed')==='true';cplay.setAttribute('aria-pressed',!paused);cplay.setAttribute('aria-label',paused?'Pause slideshow':'Play slideshow');paused?carResume('user'):carPause('user')};
-car.addEventListener('mouseenter',()=>carPause('hover'));car.addEventListener('mouseleave',()=>carResume('hover'));
-car.addEventListener('focusin',()=>carPause('focus'));car.addEventListener('focusout',e=>{if(!car.contains(e.relatedTarget))carResume('focus')});
-car.addEventListener('keydown',e=>{if(e.key==='ArrowRight')carGo(cur+1,true);if(e.key==='ArrowLeft')carGo(cur-1,true)});
-document.addEventListener('visibilitychange',()=>document.hidden?carPause('hidden'):carResume('hidden'));
-if(still)carPause('motion');
-const carIO=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?carResume('offscreen'):carPause('offscreen')),{threshold:.25});carIO.observe(car);
-renderSeries(['site-status','sysadmin-toolkit','outage-timeline','self-hosting-atlas','linux-command-trainer','ports-protocols-explorer'].map(n=>({name:n,live:true})));
+const byId=id=>document.getElementById(id);
+const series=showcase(byId('car'),byId('seriesList'),{kick:'Sysadmin series',live:()=>'Live · open',idle:'Coming soon'});
+const ago=t=>{const days=Math.floor((Date.now()-new Date(t+'T00:00:00'))/864e5);return days<1?'today':days<31?days+'d ago':days<365?Math.round(days/30)+'mo ago':Math.round(days/365)+'y ago'};
+// preview images are screenshots in img/projects/<repo>.jpg (1280x800); a new repo without one uses its own assets/preview-desktop.png
+const projects=showcase(byId('pcar'),byId('projectList'),{kick:'Latest project',local:r=>(BLURBS[r.name]||{}).img||`img/projects/${r.name}.jpg`,live:r=>(r.pinned?'Pinned':'Live')+(r.pushed?' · updated '+ago(r.pushed):' · open'),idle:'Code on GitHub'});
+// shown until data/stats.json loads, and if it can't; Najus Digital isn't a repo, so it is always added at the end
+const renderProjects=list=>projects.render([...list,{name:'Najus Digital',live:true,code:false}]);
+renderProjects(['namlo-road-to-everest','tech-career-roadmap','keystrum','nepal-cricket-journey','nepal-dynasties','anime-watch-order','game-of-the-year-timeline','doomsday-watch-tree'].map(n=>({name:n,live:true})));
+series.render(['site-status','sysadmin-toolkit','outage-timeline','self-hosting-atlas','linux-command-trainer','ports-protocols-explorer'].map(n=>({name:n,live:true})));
 let stats=null;
 const sparkRO=new ResizeObserver(()=>stats&&spark(stats.weeks));
 fetch('data/stats.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
   stats=d;sparkRO.observe(document.getElementById('spark'));
-  if(Array.isArray(d.series)&&d.series.length)renderSeries(d.series);
+  if(Array.isArray(d.series)&&d.series.length)series.render(d.series);
   document.getElementById('ctot').textContent=Number(d.contributions).toLocaleString();
   const up=new Date(d.updated);document.getElementById('upd').textContent='Last updated '+up.toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'})+'.';
   const map={'GitHub repositories':d.repos,'stars on my projects':d.stars};
@@ -343,19 +357,8 @@ fetch('data/stats.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
   L.innerHTML=d.languages.map(l=>`<div class="lg"><span>${esc(l.name)}</span><em>${Number(l.pct)}%</em><div><i data-w="${Number(l.pct)}" style="background:${/^#[0-9a-f]{3,8}$/i.test(l.color)?l.color:'#8b949e'}"></i></div></div>`).join('');
   const langIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){L.querySelectorAll('i').forEach(i=>i.style.width=Math.max(2,i.dataset.w)+'%');langIO.disconnect()}}),{threshold:.3});langIO.observe(L);
   if(Array.isArray(d.projects)&&d.projects.length){
-    const pjEl=document.getElementById('pj'),keep=pjEl.querySelector('.card');   // Najus Digital card is kept at the end
-    const safe=u=>/^https:\/\//.test(u)?u:'#';
-    const ago=t=>{const days=Math.floor((Date.now()-new Date(t+'T00:00:00'))/864e5);return days<1?'today':days<31?days+'d ago':days<365?Math.round(days/30)+'mo ago':Math.round(days/365)+'y ago'};
-    const card=r=>{
-      const fresh=(Date.now()-new Date(r.pushed+'T00:00:00'))/864e5<7;
-      const col=/^#[0-9a-f]{3,8}$/i.test(r.color)?r.color:'#8b949e';
-      return `<div class="card pc"><div class="top"><h3>${esc(r.name)}</h3>${r.pinned?'<span class="pin">Pinned</span>':fresh?'<span class="new">New</span>':''}</div>
-        <p${r.description?'':' class="empty"'}>${esc(r.description||'Description coming soon.')}</p>
-        <div class="meta">${r.language?`<span><i style="background:${col}"></i>${esc(r.language)}</span>`:''}${r.stars?`<span>★ ${Number(r.stars)}</span>`:''}<span>updated ${ago(r.pushed)}</span></div>
-        <div class="acts">${r.homepage?`<a class="live" href="${esc(safe(onHost(r.homepage)))}"${onHost(r.homepage).startsWith(HOST)?` data-win="${esc(r.name)}"`:''}>Live site</a>`:''}<a href="${esc(safe(r.url))}">Code</a></div></div>`};
-    pjEl.innerHTML=d.projects.slice(0,8).map(card).join('')+(keep?keep.outerHTML:'');
+    renderProjects(d.projects.slice(0,8).map(r=>({...r,live:!!r.homepage})));
     const pu=document.getElementById('pjupd');if(pu)pu.textContent='Last checked '+new Date(d.updated).toLocaleDateString('en-AU',{day:'numeric',month:'short'})+'.';
-    pjEl.querySelectorAll('.card').forEach((c,i)=>{c.style.transitionDelay=(i*0.07)+'s';c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')})});
   }
 }).catch(()=>{document.getElementById('activity').hidden=true});
 }
